@@ -181,3 +181,28 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand-2); }
 
 /* keep hidden overlays really hidden */
 [hidden] { display: none !important; }
+
+/* ---------- quick entry (size cards) ---------- */
+.center-t { text-align: center; }
+.mathead { display: inline-block; color: #fff; background: var(--brand); font-weight: 700; font-size: 16px; padding: 6px 16px; border-radius: 10px; margin: 6px 0 10px; }
+.mat-pvc .mathead, .qe-head.mat-pvc { background: #1d6fb8; }
+.mat-frosty .mathead, .qe-head.mat-frosty { background: #7b4fb3; }
+.sizegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.sizecard { border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 16px 8px; text-align: center; cursor: pointer; color: var(--text); }
+.sizecard:active { transform: scale(.97); }
+.mat-pvc .sizecard { border-color: #cfe0f3; background: #f4f9fe; }
+.mat-frosty .sizecard { border-color: #e3d7f2; background: #faf6fe; }
+.sizecard .sz { font-size: 21px; font-weight: 700; }
+.sizecard .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.qe-head { background: var(--brand); color: #fff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 14px; }
+.qe-head .sz { font-size: 28px; font-weight: 700; }
+.qlabel { text-align: center; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+.qty { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.qty input { text-align: center; font-size: 34px; font-weight: 700; padding: 8px; flex: 1; min-width: 0; font-family: Inter, system-ui, sans-serif; }
+.qbtn { flex: 0 0 64px; height: 64px; border-radius: 16px; border: 0; background: #e7f0f2; color: var(--brand); font-size: 34px; font-weight: 700; cursor: pointer; }
+.chips.center { justify-content: center; }
+.chips.center .chip { min-width: 52px; font-size: 17px; font-weight: 600; }
+.calc.center { text-align: center; }
+.btn.big { padding: 16px; font-size: 18px; }
+details.more { margin: 4px 0 14px; }
+details.more summary { color: var(--brand-2); font-weight: 600; cursor: pointer; padding: 6px 0; }
