@@ -49,7 +49,7 @@ const T = {
     enableAlerts: "🔔 Turn on low-stock alerts on this phone", alertsOn: "Low-stock alerts are on for this phone.",
     alertsBlocked: "Notifications are blocked. Allow them in Chrome site settings.", alertsNotSupported: "This browser can't show alerts.",
     install: "📲 Install", installHint: "Tip: open Chrome menu ⋮ → “Add to Home screen” to install this app.",
-    guided: "Select", manual: "Manual", material: "Material", roll: "Roll", type: "Work type",
+    guided: "Quick entry", tapSize: "Tap the size that was cut", howManyRolls: "How many rolls used?", more: "More (date, party, note)", manual: "Manual", material: "Material", roll: "Roll", type: "Work type",
     thappa: "Thappa", sealer: "Sealer", size: "Size", rollsUsed: "Rolls used", party: "Party", optional: "(optional)",
     note: "Note", date: "Date", piecesMade: "Pieces made", perRoll: "{n} pieces per roll", save: "Save entry", saved: "Saved ✔",
     noSizes: "No sizes for this choice — an owner can add them in Setup.", noRolls: "No rolls for this material.",
@@ -95,7 +95,7 @@ const T = {
     enableAlerts: "🔔 اس فون پر کم اسٹاک الرٹ آن کریں", alertsOn: "اس فون پر کم اسٹاک الرٹ آن ہیں۔",
     alertsBlocked: "نوٹیفکیشن بند ہیں۔ کروم سیٹنگ میں اجازت دیں۔", alertsNotSupported: "یہ براؤزر الرٹ نہیں دکھا سکتا۔",
     install: "📲 انسٹال", installHint: "کروم مینو ⋮ ← “Add to Home screen” سے ایپ انسٹال کریں۔",
-    guided: "سلیکٹ", manual: "مینول", material: "میٹیریل", roll: "رول", type: "کام کی قسم",
+    guided: "آسان انٹری", tapSize: "جو سائز کاٹا ہے اس پر ٹیپ کریں", howManyRolls: "کتنے رول لگے؟", more: "مزید (تاریخ، پارٹی، نوٹ)", manual: "مینول", material: "میٹیریل", roll: "رول", type: "کام کی قسم",
     thappa: "ٹھپہ", sealer: "سیلر", size: "سائز", rollsUsed: "کتنے رول لگے", party: "پارٹی", optional: "(اختیاری)",
     note: "نوٹ", date: "تاریخ", piecesMade: "کتنے پیس بنے", perRoll: "ایک رول سے {n} پیس", save: "انٹری محفوظ کریں", saved: "محفوظ ہو گئی ✔",
     noSizes: "اس کے لیے کوئی سائز نہیں — اونر سیٹ اپ میں ڈال سکتا ہے۔", noRolls: "اس میٹیریل کا کوئی رول نہیں۔",
@@ -535,66 +535,70 @@ async function renderEntryList() {
   bindProdEdit(box, data);
 }
 
-function captureGuided() {
-  const g = S.g;
-  if ($("#g_date")) g.date = $("#g_date").value;
-  if ($("#g_rolls")) g.rolls = $("#g_rolls").value;
-  if ($("#g_party")) g.party = numOrNull($("#g_party").value);
-  if ($("#g_note")) g.note = $("#g_note").value;
-}
+/* Quick entry: tap a size card → popup asks only "how many rolls?" → Save */
 function renderGuided(box) {
-  const g = S.g;
-  const specs = S.m.specs.filter((s) => s.active && s.material_id === g.mat);
-  const items = S.m.items.filter((i) => i.active && i.roll_spec_id === g.spec && i.work_type === g.wt);
-  const item = S.m.items.find((i) => i.id === g.item);
-  const pcsFor = (r) => (item ? Math.round((parseFloat(r) || 0) * Number(item.pieces_per_roll)) : 0);
-  box.innerHTML = `
-    ${dateInput("g_date", g.date)}
-    <div class="step"><b>1</b>${t("material")}</div>
-    <div class="chips">${activeMats().map((m) => chip("mat", m.id, esc(matName(m.id)), g.mat === m.id)).join("")}</div>
-    ${g.mat ? `<div class="step"><b>2</b>${t("roll")}</div>
-      <div class="chips">${specs.map((s) => chip("spec", s.id, `<span class="num">${esc(s.spec)}</span>`, g.spec === s.id)).join("") || `<span class="muted">${t("noRolls")}</span>`}</div>` : ""}
-    ${g.spec ? `<div class="step"><b>3</b>${t("type")}</div>
-      <div class="chips">${["thappa", "sealer"].map((w) => chip("wt", w, t(w), g.wt === w)).join("")}</div>` : ""}
-    ${g.wt ? `<div class="step"><b>4</b>${t("size")}</div>
-      <div class="chips">${items.map((i) => chip("item", i.id, `<span class="num">${esc(i.size_label)}</span><small class="num">${fmt(i.pieces_per_roll)}/roll</small>`, g.item === i.id)).join("") || `<span class="muted">${t("noSizes")}</span>`}</div>` : ""}
-    ${item ? `
-      <div class="step"><b>5</b>${t("rollsUsed")}</div>
-      <label class="f"><input id="g_rolls" type="number" inputmode="decimal" step="any" min="0" value="${esc(g.rolls || "")}" placeholder="0"></label>
-      <div class="calc"><div class="muted">${t("piecesMade")}</div><div class="big num" id="g_pcs">${fmt(pcsFor(g.rolls))}</div>
-        <div class="muted">${t("perRoll", { n: fmt(item.pieces_per_roll) })}</div></div>
-      ${partySelect("g_party", g.party)}
-      <label class="f"><span>${t("note")} ${t("optional")}</span><input id="g_note" value="${esc(g.note || "")}"></label>
-      <button class="btn block" id="g_save">${t("save")}</button>` : ""}`;
+  const live = S.m.items.filter((i) => i.active && specById(i.roll_spec_id)?.active);
+  const mats = activeMats().filter((m) => live.some((i) => i.material_id === m.id));
+  const num = (x) => parseFloat(String(x).replace(/[^\d.]/g, "")) || 0;
+  box.innerHTML = `<p class="muted center-t">👇 ${t("tapSize")}</p>` + (mats.map((m) => {
+    const its = live.filter((i) => i.material_id === m.id).sort((a, b) =>
+      specById(a.roll_spec_id).spec.localeCompare(specById(b.roll_spec_id).spec, undefined, { numeric: true }) ||
+      a.work_type.localeCompare(b.work_type) || num(a.size_label) - num(b.size_label) ||
+      a.size_label.localeCompare(b.size_label, undefined, { numeric: true }));
+    return `<div class="matsec mat-${esc(matKey(m.id))}">
+      <div class="mathead">${esc(matName(m.id))}</div>
+      <div class="sizegrid">${its.map((i) => `<button type="button" class="sizecard" data-item="${i.id}">
+        <div class="sz num">${esc(i.size_label)}</div>
+        <div class="meta"><span class="num">${esc(specById(i.roll_spec_id).spec)}</span> · ${t(i.work_type)}</div>
+      </button>`).join("")}</div></div>`;
+  }).join("") || `<p class="muted">${t("noSizes")}</p>`);
+  $$("[data-item]", box).forEach((b) => (b.onclick = () => quickEntry(S.m.items.find((i) => i.id == b.dataset.item))));
+}
 
-  $$(".chip", box).forEach((c) => (c.onclick = () => {
-    captureGuided();
-    const k = c.dataset.k, v = k === "wt" ? c.dataset.v : Number(c.dataset.v);
-    if (k === "mat") { if (g.mat !== v) { g.spec = null; g.item = null; } g.mat = v; }
-    if (k === "spec") { if (g.spec !== v) g.item = null; g.spec = v; }
-    if (k === "wt") { if (g.wt !== v) g.item = null; g.wt = v; }
-    if (k === "item") g.item = v;
-    renderGuided(box);
-    if (k === "item") $("#g_rolls")?.focus();
-  }));
-  const rIn = $("#g_rolls");
-  if (rIn) rIn.oninput = () => { $("#g_pcs").textContent = fmt(pcsFor(rIn.value)); };
-  const sv = $("#g_save");
-  if (sv) sv.onclick = async () => {
-    captureGuided();
-    const rolls = parseFloat(g.rolls);
+function quickEntry(item) {
+  const spec = specById(item.roll_spec_id);
+  const sh = openModal(`
+    <div class="qe-head mat-${esc(matKey(item.material_id))}">
+      <div class="sz num">${esc(item.size_label)}</div>
+      <div>${esc(matName(item.material_id))} · <span class="num">${esc(spec.spec)}</span> · ${t(item.work_type)}</div>
+    </div>
+    <div class="qlabel">${t("howManyRolls")}</div>
+    <div class="qty">
+      <button type="button" class="qbtn" id="q_minus">−</button>
+      <input id="q_rolls" type="number" inputmode="decimal" step="any" min="0" value="1">
+      <button type="button" class="qbtn" id="q_plus">+</button>
+    </div>
+    <div class="chips center">${[0.5, 1, 2, 3, 5].map((n) => `<button type="button" class="chip" data-q="${n}">${n === 0.5 ? "½" : n}</button>`).join("")}</div>
+    <div class="calc center"><div class="muted">${t("piecesMade")}</div><div class="big num" id="q_pcs">0</div>
+      <div class="muted">${t("perRoll", { n: fmt(item.pieces_per_roll) })}</div></div>
+    <details class="more"><summary>${t("more")}</summary>
+      ${dateInput("q_date")}${partySelect("q_party")}
+      <label class="f"><span>${t("note")} ${t("optional")}</span><input id="q_note"></label>
+    </details>
+    <button type="button" class="btn ok block big" id="q_save">✔ ${t("save")}</button>
+    <button type="button" class="btn light block" id="q_cancel" style="margin-top:8px">${t("cancel")}</button>`);
+  const inp = $("#q_rolls", sh), out = $("#q_pcs", sh);
+  const pcs = () => Math.round((parseFloat(inp.value) || 0) * Number(item.pieces_per_roll));
+  const upd = () => { out.textContent = fmt(pcs()); };
+  upd();
+  inp.oninput = upd;
+  $("#q_minus", sh).onclick = () => { inp.value = Math.max(0, (parseFloat(inp.value) || 0) - 1); upd(); };
+  $("#q_plus", sh).onclick = () => { inp.value = (parseFloat(inp.value) || 0) + 1; upd(); };
+  $$("[data-q]", sh).forEach((b) => (b.onclick = () => { inp.value = b.dataset.q; upd(); }));
+  $("#q_cancel", sh).onclick = closeModal;
+  $("#q_save", sh).onclick = async () => {
+    const rolls = parseFloat(inp.value);
     if (!(rolls > 0)) return toast(t("needRolls"), "bad");
-    busy(sv, true);
+    const btn = $("#q_save", sh); busy(btn, true);
     const { error } = await sb.from("production_entries").insert({
-      entry_date: readDate("g_date"), mode: "guided", roll_spec_id: g.spec, cut_item_id: item.id,
-      work_type: g.wt, size_label: item.size_label, rolls_used: rolls, pieces: pcsFor(rolls),
-      party_id: g.party || null, note: (g.note || "").trim() || null,
+      entry_date: readDate("q_date"), mode: "guided", roll_spec_id: item.roll_spec_id, cut_item_id: item.id,
+      work_type: item.work_type, size_label: item.size_label, rolls_used: rolls, pieces: pcs(),
+      party_id: numOrNull($("#q_party", sh)?.value), note: ($("#q_note", sh)?.value || "").trim() || null,
     });
-    busy(sv, false);
-    if (error) return fail(error);
-    toast(t("saved"), "ok");
-    g.rolls = ""; g.note = "";
-    renderGuided(box); renderEntryList(); pingLowStock();
+    if (error) { busy(btn, false); return fail(error); }
+    closeModal();
+    toast(`${t("saved")}  ${fmt(rolls)} ${t("rollsWord")} → ${fmt(pcs())} ${t("pcs")}`, "ok");
+    renderEntryList(); pingLowStock();
   };
 }
 
