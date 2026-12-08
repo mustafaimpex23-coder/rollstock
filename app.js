@@ -78,7 +78,7 @@ const T = {
     bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
-    bagHelp: "Bags made = Frosty pieces paired with PVC pieces of the same party & type.", inHand: "In hand",
+    bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
     bagPart: "Bag part", recentMoves: "This month's bag entries", ready: "Total ready", frostyPcs: "Frosty pcs", pvcPcs: "PVC pcs",
     by: "by", photo: "Photo", status: "Status", items: "Items", entriesCount: "Entries",
   },
@@ -129,7 +129,7 @@ const T = {
     bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
-    bagHelp: "بیگ = ایک پارٹی اور قسم کے فراسٹی اور پی وی سی پیس کا جوڑا۔", inHand: "موجود",
+    bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
     bagPart: "بیگ کا حصہ", recentMoves: "اس مہینے کی بیگ انٹریز", ready: "کل تیار", frostyPcs: "فراسٹی پیس", pvcPcs: "پی وی سی پیس",
     by: "از", photo: "فوٹو", status: "اسٹیٹس", items: "آئٹمز", entriesCount: "انٹریز",
   },
@@ -965,46 +965,44 @@ async function processGatePhoto(file, prog) {
   return recs;
 }
 
-/* ---------------- FINISHED BAGS ---------------- */
+/* ---------------- FINISHED BAGS (simple: by type, no party) ---------------- */
+const tLabel = (w) => t(w) + (w === "patti" ? "" : " " + t("bags").toLowerCase());
 function bagTableHTML(rows) {
-  const sum = (k) => rows.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r[k] || 0), 0);
-  return `<div class="scroll"><table class="tbl"><thead><tr><th>${t("party")}</th><th>${t("type")}</th>
-      <th class="n">${t("bagOpening")}</th><th class="n">${t("bagsMade")}</th><th class="n">${t("ready")}</th>
+  const bagRows = rows.filter((r) => r.work_type !== "patti");
+  const sum = (k) => bagRows.reduce((a, r) => a + Number(r[k] || 0), 0);
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>${t("type")}</th>
+      <th class="n">${t("frostyPcs")}</th><th class="n">${t("pvcPcs")}</th>
+      <th class="n">${t("bagOpening")}</th><th class="n">${t("bagsMade")}</th>
       <th class="n">${t("bagsOut")}</th><th class="n">${t("inHand")}</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${r.work_type === "patti" ? "—" : esc(r.party)}</td><td>${t(r.work_type)}</td><td class="n">${N(Number(r.opening) + Number(r.added))}</td>
-      <td class="n">${N(r.made)}</td><td class="n">${N(Number(r.opening) + Number(r.added) + Number(r.made))}</td>
+    ${rows.map((r) => `<tr><td><b>${tLabel(r.work_type)}</b></td>
+      <td class="n">${r.work_type === "patti" ? "—" : N(r.frosty_pcs)}</td><td class="n">${N(r.pvc_pcs)}</td>
+      <td class="n">${N(Number(r.opening) + Number(r.added))}</td><td class="n">${N(r.made)}</td>
       <td class="n">${N(r.out)}</td><td class="n"><b>${N(r.closing)}</b></td></tr>`).join("")}
-    <tr><td colspan="2"><b>${t("grandTotal")}</b></td><td class="n"><b>${N(sum("opening") + sum("added"))}</b></td><td class="n"><b>${N(sum("made"))}</b></td>
-      <td class="n"><b>${N(sum("opening") + sum("added") + sum("made"))}</b></td><td class="n"><b>${N(sum("out"))}</b></td><td class="n"><b>${N(sum("closing"))}</b></td></tr>
+    ${bagRows.length > 1 ? `<tr><td><b>${t("grandTotal")} (${t("bags")})</b></td><td></td><td></td>
+      <td class="n"><b>${N(sum("opening") + sum("added"))}</b></td><td class="n"><b>${N(sum("made"))}</b></td>
+      <td class="n"><b>${N(sum("out"))}</b></td><td class="n"><b>${N(sum("closing"))}</b></td></tr>` : ""}
     </tbody></table></div>`;
 }
 function extraHTML(rows) {
-  const ex = rows.filter((r) => Number(r.extra_pvc) > 0 || Number(r.extra_frosty) > 0);
+  const ex = rows.filter((r) => r.work_type !== "patti" && (Number(r.extra_pvc) > 0 || Number(r.extra_frosty) > 0));
   if (!ex.length) return "";
-  return `<h3>🧩 ${t("extraPcs")}</h3>${ex.map((r) => `<div class="list-item"><div class="grow"><div class="t">${esc(r.party)} · ${t(r.work_type)}</div>
-    <div class="muted">${Number(r.extra_pvc) > 0 ? `PVC +${N(r.extra_pvc)} ${t("pcs")}` : ""}${Number(r.extra_frosty) > 0 ? `Frosty +${N(r.extra_frosty)} ${t("pcs")}` : ""}</div></div></div>`).join("")}
-    <p class="muted">${t("extraHelp")}</p>`;
+  return `<h3>🧩 ${t("extraPcs")}</h3>${ex.map((r) => `<div class="list-item"><div class="grow"><div class="t">${tLabel(r.work_type)}</div>
+    <div class="muted">${Number(r.extra_pvc) > 0 ? `PVC +${N(r.extra_pvc)} ${t("pcs")} — ${t("needFrosty")}` : ""}${Number(r.extra_frosty) > 0 ? `Frosty +${N(r.extra_frosty)} ${t("pcs")} — ${t("needPvc")}` : ""}</div></div></div>`).join("")}`;
 }
 function bagHomeCard(rows) {
   if (!rows.length) return "";
-  const total = rows.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r.closing || 0), 0);
   return `<div class="card"><h2>🛍️ ${t("bagsInHand")}</h2>
-    <div class="stats">${rows.map((r) => `<div class="stat"><div class="v">${N(r.closing)}</div><div class="k">${r.work_type === "patti" ? t("patti") : `${esc(r.party)} · ${t(r.work_type)}`}</div></div>`).join("")}
-      <div class="stat"><div class="v">${N(total)}</div><div class="k">${t("grandTotal")} (${t("bags")})</div></div></div>
+    <div class="stats">${rows.map((r) => `<div class="stat"><div class="v">${N(r.closing)}</div><div class="k">${tLabel(r.work_type)}</div></div>`).join("")}</div>
     <p style="margin:10px 0 0"><button class="link" id="goBags">${t("open")} →</button></p></div>`;
 }
 function bagForm(prefix, title) {
-  const parties = S.m.parties.filter((p) => p.active);
   return `<div class="card"><h2>${title}</h2>
     ${dateInput(prefix + "_date")}
     <div class="row">
-      <label class="f"><span>${t("party")}</span><select id="${prefix}_party">${optionList(parties, null, (p) => p.name)}</select></label>
       <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option><option value="patti">${t("patti")}</option></select></label>
-    </div>
-    <div class="row">
       <label class="f"><span>${t("qty")}</span><input id="${prefix}_qty" type="number" inputmode="numeric" min="1" step="any"></label>
-      <label class="f"><span>${t("note")} ${t("optional")}</span><input id="${prefix}_note"></label>
     </div>
+    <label class="f"><span>${t("party")} / ${t("note")} ${t("optional")}</span><input id="${prefix}_note"></label>
     <button class="btn block" id="${prefix}_save">${t("save")}</button></div>`;
 }
 VIEWS.bags = async (el) => {
@@ -1030,9 +1028,8 @@ VIEWS.bags = async (el) => {
         ${isOwner() ? `<button class="btn sm bad" data-delbag="${m.id}">${t("delete")}</button>` : ""}</div>`).join("") || `<p class="muted">${t("noEntries")}</p>`}
     </div>`;
   const save = async (prefix, kind) => {
-    const wt = $(`#${prefix}_wt`).value;
-    const party = wt === "patti" ? null : numOrNull($(`#${prefix}_party`).value), qty = numOrNull($(`#${prefix}_qty`).value);
-    if ((wt !== "patti" && !party) || !(qty > 0)) return toast(t("required"), "bad");
+    const wt = $(`#${prefix}_wt`).value, party = null, qty = numOrNull($(`#${prefix}_qty`).value);
+    if (!(qty > 0)) return toast(t("required"), "bad");
     const btn = $(`#${prefix}_save`); busy(btn, true);
     const { error } = await sb.from("bag_moves").insert({ entry_date: readDate(prefix + "_date"), party_id: party,
       work_type: wt, kind, qty, note: $(`#${prefix}_note`).value.trim() || null });
@@ -1250,8 +1247,8 @@ function makePdf(kind, label, d) {
     doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(30); doc.text("4. Finished bags", 40, y);
     const sum = (k) => bags.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r[k] || 0), 0);
     doc.autoTable({
-      startY: y + 8, head: [["Party", "Type", "Opening", "Made", "Total ready", "Out", "In hand (c/f)", "Extra pcs"]],
-      body: [...bags.map((r) => [r.work_type === "patti" ? "-" : r.party, { thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type], f(Number(r.opening) + Number(r.added)), f(r.made),
+      startY: y + 8, head: [["", "Type", "Opening", "Made", "Total ready", "Out", "In hand (c/f)", "Extra pcs"]],
+      body: [...bags.map((r) => [r.work_type === "patti" ? "Patti" : "Bags", { thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type], f(Number(r.opening) + Number(r.added)), f(r.made),
           f(Number(r.opening) + Number(r.added) + Number(r.made)), f(r.out), f(r.closing),
           [r.extra_pvc > 0 ? `PVC ${f(r.extra_pvc)}` : "", r.extra_frosty > 0 ? `Frosty ${f(r.extra_frosty)}` : ""].filter(Boolean).join(", ") || "-"]),
         [{ content: "GRAND TOTAL (bags)", colSpan: 2, styles: { fontStyle: "bold" } },
