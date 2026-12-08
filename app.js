@@ -45,7 +45,7 @@ const T = {
     lowStock: "Low stock", rollsWord: "rolls", pcs: "pcs",
     rollsRemaining: "Rolls remaining", thisMonth: "This month", pieces: "Pieces", total: "Total",
     reviewPending: "gate pass entries need checking", open: "Open",
-    todayEntries: "Today's entries", noEntries: "No entries yet.",
+    todayEntries: "Entries added today", recentEntries: "Recent entries (last 20)", deleted: "Deleted ✔", noEntries: "No entries yet.",
     enableAlerts: "🔔 Turn on low-stock alerts on this phone", alertsOn: "Low-stock alerts are on for this phone.",
     alertsBlocked: "Notifications are blocked. Allow them in Chrome site settings.", alertsNotSupported: "This browser can't show alerts.",
     install: "📲 Install", installHint: "Tip: open Chrome menu ⋮ → “Add to Home screen” to install this app.",
@@ -96,7 +96,7 @@ const T = {
     lowStock: "اسٹاک کم ہے", rollsWord: "رول", pcs: "پیس",
     rollsRemaining: "باقی رول", thisMonth: "اس مہینے", pieces: "پیس", total: "ٹوٹل",
     reviewPending: "گیٹ پاس انٹریز چیک ہونی ہیں", open: "کھولیں",
-    todayEntries: "آج کی انٹریز", noEntries: "ابھی کوئی انٹری نہیں۔",
+    todayEntries: "آج ڈالی گئی انٹریز", recentEntries: "حالیہ انٹریز (آخری 20)", deleted: "ڈیلیٹ ہو گئی ✔", noEntries: "ابھی کوئی انٹری نہیں۔",
     enableAlerts: "🔔 اس فون پر کم اسٹاک الرٹ آن کریں", alertsOn: "اس فون پر کم اسٹاک الرٹ آن ہیں۔",
     alertsBlocked: "نوٹیفکیشن بند ہیں۔ کروم سیٹنگ میں اجازت دیں۔", alertsNotSupported: "یہ براؤزر الرٹ نہیں دکھا سکتا۔",
     install: "📲 انسٹال", installHint: "کروم مینو ⋮ ← “Add to Home screen” سے ایپ انسٹال کریں۔",
@@ -432,11 +432,20 @@ function prodLine(e, actions = true) {
       <div class="muted">${N(e.rolls_used)} ${t("rollsWord")} → <b>${N(e.pieces)}</b> ${t("pcs")}
         ${(e.party_id || item?.party_id) ? ` · ${esc(partyName(e.party_id || item?.party_id))}` : ""} · <span class="num">${esc(e.entry_date)}</span>${e.note ? ` · ${esc(e.note)}` : ""}</div>
     </div>
-    ${actions && isOwner() ? `<button class="btn sm light" data-edit-prod="${e.id}">${t("edit")}</button>` : ""}
+    ${actions && isOwner() ? `<div class="row" style="flex:0 0 auto;gap:6px">
+      <button class="btn sm light" data-edit-prod="${e.id}" style="flex:0 0 auto">✏️ ${t("edit")}</button>
+      <button class="btn sm bad" data-del-prod="${e.id}" style="flex:0 0 auto">🗑️</button></div>` : ""}
   </div>`;
 }
 function bindProdEdit(el, rows) {
   $$("[data-edit-prod]", el).forEach((b) => (b.onclick = () => editProd(rows.find((r) => r.id == b.dataset.editProd))));
+  $$("[data-del-prod]", el).forEach((b) => (b.onclick = async () => {
+    const e = rows.find((r) => r.id == b.dataset.delProd);
+    if (!confirm(`${t("confirmDelete")}\n${e.entry_date} · ${fmt(e.rolls_used)} ${t("rollsWord")} → ${fmt(e.pieces)} ${t("pcs")}`)) return;
+    const { error } = await sb.from("production_entries").delete().eq("id", e.id);
+    if (error) return fail(error);
+    toast(t("deleted"), "ok"); refresh();
+  }));
 }
 function editProd(e) {
   const item = S.m.items.find((i) => i.id === e.cut_item_id);
@@ -479,7 +488,7 @@ VIEWS.home = async (el) => {
     sb.rpc("stock_list"),
     sb.rpc("period_report", { p_start: thisMonth() + "-01", p_end: today() }),
     sb.from("stock_in").select("id", { count: "exact", head: true }).neq("status", "ok"),
-    sb.from("production_entries").select("*").eq("entry_date", today()).order("created_at", { ascending: false }),
+    sb.from("production_entries").select("*").gte("created_at", today() + "T00:00:00+05:00").order("created_at", { ascending: false }),
     pushCardHTML(),
     sb.rpc("bag_report", { p_start: thisMonth() + "-01", p_end: today() }),
   ]);
@@ -525,7 +534,7 @@ VIEWS.entry = async (el) => {
       </div>
       <div id="eform"></div>
     </div>
-    <div class="card"><h2>🗓️ ${t("todayEntries")}</h2><div id="elist"><p class="muted">…</p></div></div>
+    <div class="card"><h2>🕘 ${t("recentEntries")}</h2><div id="elist"><p class="muted">…</p></div></div>
     ${push ? `<div class="card">${push}</div>` : ""}`;
   $$(".tabs button", el).forEach((b) => (b.onclick = () => {
     S.entryTab = b.dataset.t;
@@ -542,7 +551,7 @@ function renderEntryForm() {
 }
 async function renderEntryList() {
   const box = $("#elist"); if (!box) return;
-  const { data, error } = await sb.from("production_entries").select("*").eq("entry_date", today()).order("created_at", { ascending: false });
+  const { data, error } = await sb.from("production_entries").select("*").order("created_at", { ascending: false }).limit(20);
   if (error) { box.innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }
   box.innerHTML = data.map((e) => prodLine(e)).join("") || `<p class="muted">${t("noEntries")}</p>`;
   bindProdEdit(box, data);
