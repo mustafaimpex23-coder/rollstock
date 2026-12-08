@@ -899,18 +899,22 @@ function parseGatePass(raw) {
       }
     }
     // 2) handwritten / simple lines: "12/60 ... 10 rolls", "1260 = 10"
+    let hit = false;
     for (const s of specs) {
-      const [g, w] = s.spec.split("/");
-      if (!w) continue;
-      const re = new RegExp(`(?<![\\d.])${g}\\s*[/\\\\|\\-]?\\s*${w}(?![\\d])\\D{0,15}?(\\d{1,4}(?:\\.\\d+)?)`);
-      const m = up.match(re);
-      if (m) { found.push({ specText: s.spec, rolls: parseFloat(m[1]), length: null, mat: lineMat }); break; }
+      for (const part of s.spec.split("+")) {          // "9/60+10/60" = one combined roll
+        const [g, w] = part.split("/");
+        if (!w) continue;
+        const re = new RegExp(`(?<![\\d.])${g}\\s*[/\\\\|\\-]?\\s*${w}(?![\\d])\\D{0,15}?(\\d{1,4}(?:\\.\\d+)?)`);
+        const m = up.match(re);
+        if (m) { found.push({ specText: part, rolls: parseFloat(m[1]), length: null, mat: lineMat }); hit = true; break; }
+      }
+      if (hit) break;
     }
   }
   const globalFrosty = FROSTY_RE.test(text), globalPvc = PVC_RE.test(text.toUpperCase());
   return found.map((r) => {
     const mat = r.mat || (globalFrosty && !globalPvc ? "frosty" : globalPvc && !globalFrosty ? "pvc" : null);
-    const cands = specs.filter((s) => s.spec === r.specText);
+    const cands = specs.filter((s) => s.spec.split("+").includes(r.specText));
     let spec = mat ? cands.find((s) => matKey(s.material_id) === mat) : null;
     if (!spec && cands.length === 1) spec = cands[0];
     if (!spec && cands.length > 1) spec = cands.find((s) => matKey(s.material_id) === "pvc") || null;
