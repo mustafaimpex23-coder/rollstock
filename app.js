@@ -75,6 +75,11 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
+    bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
+    extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
+    bagHelp: "Bags made = Frosty pieces paired with PVC pieces of the same party & type.", inHand: "In hand",
+    bagPart: "Bag part", recentMoves: "This month's bag entries", ready: "Total ready", frostyPcs: "Frosty pcs", pvcPcs: "PVC pcs",
     by: "by", photo: "Photo", status: "Status", items: "Items", entriesCount: "Entries",
   },
   ur: {
@@ -121,6 +126,11 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
+    bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
+    extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
+    bagHelp: "بیگ = ایک پارٹی اور قسم کے فراسٹی اور پی وی سی پیس کا جوڑا۔", inHand: "موجود",
+    bagPart: "بیگ کا حصہ", recentMoves: "اس مہینے کی بیگ انٹریز", ready: "کل تیار", frostyPcs: "فراسٹی پیس", pvcPcs: "پی وی سی پیس",
     by: "از", photo: "فوٹو", status: "اسٹیٹس", items: "آئٹمز", entriesCount: "انٹریز",
   },
 };
@@ -320,12 +330,12 @@ async function logout() {
 
 /* ---------------- shell / navigation ---------------- */
 const NAV = {
-  owner: ["home", "entry", "stockin", "entries", "reports", "setup", "users"],
-  accountant: ["home", "entry", "stockin", "entries", "reports"],
+  owner: ["home", "entry", "stockin", "bags", "entries", "reports", "setup", "users"],
+  accountant: ["home", "entry", "stockin", "bags", "entries", "reports"],
   supervisor: ["entry"],
   gate: ["gate"],
 };
-const ICONS = { home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
+const ICONS = { bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
 
 function renderShell() {
   const items = NAV[role()] || [];
@@ -464,13 +474,14 @@ const VIEWS = {};
 
 /* ---------------- HOME ---------------- */
 VIEWS.home = async (el) => {
-  const [low, stock, rep, rv, tp, push] = await Promise.all([
+  const [low, stock, rep, rv, tp, push, bg] = await Promise.all([
     lowBannerHTML(),
     sb.rpc("stock_list"),
     sb.rpc("period_report", { p_start: thisMonth() + "-01", p_end: today() }),
     sb.from("stock_in").select("id", { count: "exact", head: true }).neq("status", "ok"),
     sb.from("production_entries").select("*").eq("entry_date", today()).order("created_at", { ascending: false }),
     pushCardHTML(),
+    sb.rpc("bag_report", { p_start: thisMonth() + "-01", p_end: today() }),
   ]);
   if (stock.error) throw stock.error;
   const byMat = {};
@@ -492,11 +503,13 @@ VIEWS.home = async (el) => {
         <div class="stat"><div class="v">${N(totalPcs)}</div><div class="k">${t("total")}</div></div>
       </div>
     </div>
+    ${bagHomeCard(bg.data || [])}
     <div class="card"><h2>🗓️ ${t("todayEntries")}</h2>
       ${(tp.data || []).map((e) => prodLine(e)).join("") || `<p class="muted">${t("noEntries")}</p>`}
     </div>
     <div class="card">${push}${S.installEvt ? "" : `<p class="muted">${t("installHint")}</p>`}</div>`;
   $("#goRv")?.addEventListener("click", () => go("stockin"));
+  $("#goBags")?.addEventListener("click", () => go("bags"));
   bindProdEdit(el, tp.data || []);
   bindPushBtn();
 };
@@ -939,6 +952,90 @@ async function processGatePhoto(file, prog) {
   return recs;
 }
 
+/* ---------------- FINISHED BAGS ---------------- */
+function bagTableHTML(rows) {
+  const sum = (k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>${t("party")}</th><th>${t("type")}</th>
+      <th class="n">${t("bagOpening")}</th><th class="n">${t("bagsMade")}</th><th class="n">${t("ready")}</th>
+      <th class="n">${t("bagsOut")}</th><th class="n">${t("inHand")}</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td>${esc(r.party)}</td><td>${t(r.work_type)}</td><td class="n">${N(Number(r.opening) + Number(r.added))}</td>
+      <td class="n">${N(r.made)}</td><td class="n">${N(Number(r.opening) + Number(r.added) + Number(r.made))}</td>
+      <td class="n">${N(r.out)}</td><td class="n"><b>${N(r.closing)}</b></td></tr>`).join("")}
+    <tr><td colspan="2"><b>${t("grandTotal")}</b></td><td class="n"><b>${N(sum("opening") + sum("added"))}</b></td><td class="n"><b>${N(sum("made"))}</b></td>
+      <td class="n"><b>${N(sum("opening") + sum("added") + sum("made"))}</b></td><td class="n"><b>${N(sum("out"))}</b></td><td class="n"><b>${N(sum("closing"))}</b></td></tr>
+    </tbody></table></div>`;
+}
+function extraHTML(rows) {
+  const ex = rows.filter((r) => Number(r.extra_pvc) > 0 || Number(r.extra_frosty) > 0);
+  if (!ex.length) return "";
+  return `<h3>🧩 ${t("extraPcs")}</h3>${ex.map((r) => `<div class="list-item"><div class="grow"><div class="t">${esc(r.party)} · ${t(r.work_type)}</div>
+    <div class="muted">${Number(r.extra_pvc) > 0 ? `PVC +${N(r.extra_pvc)} ${t("pcs")}` : ""}${Number(r.extra_frosty) > 0 ? `Frosty +${N(r.extra_frosty)} ${t("pcs")}` : ""}</div></div></div>`).join("")}
+    <p class="muted">${t("extraHelp")}</p>`;
+}
+function bagHomeCard(rows) {
+  if (!rows.length) return "";
+  const total = rows.reduce((a, r) => a + Number(r.closing || 0), 0);
+  return `<div class="card"><h2>🛍️ ${t("bagsInHand")}</h2>
+    <div class="stats">${rows.map((r) => `<div class="stat"><div class="v">${N(r.closing)}</div><div class="k">${esc(r.party)} · ${t(r.work_type)}</div></div>`).join("")}
+      <div class="stat"><div class="v">${N(total)}</div><div class="k">${t("grandTotal")}</div></div></div>
+    <p style="margin:10px 0 0"><button class="link" id="goBags">${t("open")} →</button></p></div>`;
+}
+function bagForm(prefix, title) {
+  const parties = S.m.parties.filter((p) => p.active);
+  return `<div class="card"><h2>${title}</h2>
+    ${dateInput(prefix + "_date")}
+    <div class="row">
+      <label class="f"><span>${t("party")}</span><select id="${prefix}_party">${optionList(parties, null, (p) => p.name)}</select></label>
+      <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option></select></label>
+    </div>
+    <div class="row">
+      <label class="f"><span>${t("qty")}</span><input id="${prefix}_qty" type="number" inputmode="numeric" min="1" step="any"></label>
+      <label class="f"><span>${t("note")} ${t("optional")}</span><input id="${prefix}_note"></label>
+    </div>
+    <button class="btn block" id="${prefix}_save">${t("save")}</button></div>`;
+}
+VIEWS.bags = async (el) => {
+  const [a, b] = [thisMonth() + "-01", today()];
+  const [bg, mv] = await Promise.all([
+    sb.rpc("bag_report", { p_start: a, p_end: b }),
+    sb.from("bag_moves").select("*").gte("entry_date", a).order("entry_date", { ascending: false }).order("created_at", { ascending: false }),
+  ]);
+  if (bg.error) throw bg.error;
+  const rows = bg.data || [];
+  el.innerHTML = `
+    <div class="card"><h2>🛍️ ${t("bagsInHand")} <span class="muted num">${monthName(thisMonth())}</span></h2>
+      ${rows.length ? bagTableHTML(rows) : `<p class="muted">${t("noEntries")}</p>`}
+      <p class="muted">${t("bagHelp")}</p>
+      ${extraHTML(rows)}
+    </div>
+    ${bagForm("bo", "📤 " + t("addOut"))}
+    ${bagForm("bp", "📦 " + t("addOpening"))}
+    <div class="card"><h2>🗂️ ${t("recentMoves")}</h2>
+      ${(mv.data || []).map((m) => `<div class="list-item"><div class="grow">
+        <div class="t">${m.kind === "out" ? "📤 " + t("bagsOut") : "📦 " + t("bagOpening")} · ${esc(partyName(m.party_id))} · ${t(m.work_type)}</div>
+        <div class="muted"><b>${N(m.qty)}</b> · <span class="num">${esc(m.entry_date)}</span>${m.note ? " · " + esc(m.note) : ""}</div></div>
+        ${isOwner() ? `<button class="btn sm bad" data-delbag="${m.id}">${t("delete")}</button>` : ""}</div>`).join("") || `<p class="muted">${t("noEntries")}</p>`}
+    </div>`;
+  const save = async (prefix, kind) => {
+    const party = numOrNull($(`#${prefix}_party`).value), qty = numOrNull($(`#${prefix}_qty`).value);
+    if (!party || !(qty > 0)) return toast(t("required"), "bad");
+    const btn = $(`#${prefix}_save`); busy(btn, true);
+    const { error } = await sb.from("bag_moves").insert({ entry_date: readDate(prefix + "_date"), party_id: party,
+      work_type: $(`#${prefix}_wt`).value, kind, qty, note: $(`#${prefix}_note`).value.trim() || null });
+    busy(btn, false);
+    if (error) return fail(error);
+    toast(t("saved"), "ok"); refresh();
+  };
+  $("#bo_save").onclick = () => save("bo", "out");
+  $("#bp_save").onclick = () => save("bp", "opening");
+  $$("[data-delbag]", el).forEach((x) => (x.onclick = async () => {
+    if (!confirm(t("confirmDelete"))) return;
+    const { error } = await sb.from("bag_moves").delete().eq("id", Number(x.dataset.delbag));
+    if (error) return fail(error);
+    refresh();
+  }));
+};
+
 /* ---------------- RECORDS (all entries by month) ---------------- */
 VIEWS.entries = async (el) => {
   S.recMonth ||= thisMonth();
@@ -976,6 +1073,7 @@ function reportTablesHTML(d) {
     <h3>✂️ ${t("pieces")}</h3>
     <div class="stats">${(d.pieces_by_material || []).map((r) => `<div class="stat"><div class="v">${N(r.pieces)}</div><div class="k">${esc(r.material)}</div></div>`).join("")}
       <div class="stat"><div class="v">${N((d.pieces_by_material || []).reduce((s, r) => s + Number(r.pieces || 0), 0))}</div><div class="k">${t("total")}</div></div></div>
+    ${(d.bags || []).length ? `<h3>🛍️ ${t("bags")}</h3>${bagTableHTML(d.bags)}` : ""}
     <p class="muted">${t("cf")}</p>`;
 }
 
@@ -1017,8 +1115,12 @@ VIEWS.reports = async (el) => {
     const [a, b] = kind === "year" ? [`${period}-01-01`, `${period}-12-31`] : monthRange(period);
     const out = $(kind === "year" ? "#y_out" : "#c_out");
     out.innerHTML = `<p class="muted">…</p>`;
-    const { data, error } = await sb.rpc("period_report", { p_start: a, p_end: b });
+    const [{ data, error }, bg] = await Promise.all([
+      sb.rpc("period_report", { p_start: a, p_end: b }),
+      sb.rpc("bag_report", { p_start: a, p_end: b }),
+    ]);
     if (error) { out.innerHTML = ""; return fail(error); }
+    data.bags = bg.data || [];
     const done = closedSet.has(period);
     out.innerHTML = reportTablesHTML(data) +
       (done ? `<div class="info">${t("alreadyClosed")}</div>` : `<button class="btn block" id="${kind}_save">${t("closeSave")}</button>`);
@@ -1127,6 +1229,27 @@ function makePdf(kind, label, d) {
     y = doc.lastAutoTable.finalY + 22;
   }
 
+  // 4. Finished bags
+  const bags = d.bags || [];
+  if (bags.length) {
+    if (y > 700) { doc.addPage(); y = 50; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(30); doc.text("4. Finished bags", 40, y);
+    const sum = (k) => bags.reduce((a, r) => a + Number(r[k] || 0), 0);
+    doc.autoTable({
+      startY: y + 8, head: [["Party", "Type", "Opening", "Made", "Total ready", "Out", "In hand (c/f)", "Extra pcs"]],
+      body: [...bags.map((r) => [r.party, r.work_type === "thappa" ? "Thappa" : "Sealer", f(Number(r.opening) + Number(r.added)), f(r.made),
+          f(Number(r.opening) + Number(r.added) + Number(r.made)), f(r.out), f(r.closing),
+          [r.extra_pvc > 0 ? `PVC ${f(r.extra_pvc)}` : "", r.extra_frosty > 0 ? `Frosty ${f(r.extra_frosty)}` : ""].filter(Boolean).join(", ") || "-"]),
+        [{ content: "GRAND TOTAL", colSpan: 2, styles: { fontStyle: "bold" } },
+          { content: f(sum("opening") + sum("added")), styles: { fontStyle: "bold" } }, { content: f(sum("made")), styles: { fontStyle: "bold" } },
+          { content: f(sum("opening") + sum("added") + sum("made")), styles: { fontStyle: "bold" } }, { content: f(sum("out")), styles: { fontStyle: "bold" } },
+          { content: f(sum("closing")), styles: { fontStyle: "bold" } }, ""]],
+      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
+      columnStyles: { 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" }, 5: { halign: "right" }, 6: { halign: "right", fontStyle: "bold" } },
+    });
+    y = doc.lastAutoTable.finalY + 22;
+  }
+
   if (y > 770) { doc.addPage(); y = 50; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(80);
   doc.text("Closing rolls are carried forward as the opening balance of the next period. Pieces are counted per period.", 40, y);
@@ -1160,7 +1283,7 @@ VIEWS.setup = async (el) => {
       ${items.map((i) => `<tr><td>${specHTML(i.roll_spec_id)}</td><td>${t(i.work_type)}</td><td>${esc(partyName(i.party_id) || "—")}</td>
         <td><span class="num">${esc(i.size_label)}</span>${i.note ? `<div class="muted">${esc(i.note)}</div>` : ""}${i.active ? "" : ` <span class="badge">${t("hiddenTag")}</span>`}</td>
         <td style="width:100px"><input type="number" min="1" step="any" value="${i.pieces_per_roll}" data-ppr="${i.id}" style="padding:6px 8px"></td>
-        <td class="right">${tog("cut_items", i)}</td></tr>`).join("")}
+        <td class="right"><button class="btn sm ${i.for_bag ? "ok" : "light"}" data-bagpart="${i.id}:${i.for_bag ? 0 : 1}" title="${t("bagPart")}">🛍️ ${i.for_bag ? "✓" : "✗"}</button> ${tog("cut_items", i)}</td></tr>`).join("")}
       </tbody></table></div>
       <h3>${t("add")}</h3>
       ${specPickers("ni")}
@@ -1192,6 +1315,10 @@ VIEWS.setup = async (el) => {
   $$("[data-tog]", el).forEach((b) => (b.onclick = async () => {
     const [tbl, id, v] = b.dataset.tog.split(":");
     done(await sb.from(tbl).update({ active: v === "1" }).eq("id", Number(id)));
+  }));
+  $$("[data-bagpart]", el).forEach((b) => (b.onclick = async () => {
+    const [id, v] = b.dataset.bagpart.split(":");
+    done(await sb.from("cut_items").update({ for_bag: v === "1" }).eq("id", Number(id)));
   }));
   $$("[data-limit]", el).forEach((i) => (i.onchange = async () => {
     const v = numOrNull(i.value); if (v == null) return;
