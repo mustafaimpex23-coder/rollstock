@@ -50,7 +50,7 @@ const T = {
     alertsBlocked: "Notifications are blocked. Allow them in Chrome site settings.", alertsNotSupported: "This browser can't show alerts.",
     install: "📲 Install", installHint: "Tip: open Chrome menu ⋮ → “Add to Home screen” to install this app.",
     guided: "Select", tapSize: "Tap the size that was cut", howManyRolls: "How many rolls used?", more: "More (date, party, note)", manual: "Manual", material: "Material", roll: "Roll", type: "Work type",
-    thappa: "Thappa", sealer: "Sealer", size: "Size", rollsUsed: "Rolls used", party: "Party", optional: "(optional)",
+    thappa: "Thappa", sealer: "Sealer", patti: "Patti", size: "Size", rollsUsed: "Rolls used", party: "Party", optional: "(optional)",
     note: "Note", date: "Date", piecesMade: "Pieces made", perRoll: "{n} pieces per roll", save: "Save entry", saved: "Saved ✔",
     noSizes: "No sizes for this choice — an owner can add them in Setup.", noRolls: "No rolls for this material.",
     choose: "— choose —", sizeText: "Size", piecesManual: "Pieces made", needRolls: "Enter rolls used.",
@@ -101,7 +101,7 @@ const T = {
     alertsBlocked: "نوٹیفکیشن بند ہیں۔ کروم سیٹنگ میں اجازت دیں۔", alertsNotSupported: "یہ براؤزر الرٹ نہیں دکھا سکتا۔",
     install: "📲 انسٹال", installHint: "کروم مینو ⋮ ← “Add to Home screen” سے ایپ انسٹال کریں۔",
     guided: "سلیکٹ", tapSize: "جو سائز کاٹا ہے اس پر ٹیپ کریں", howManyRolls: "کتنے رول لگے؟", more: "مزید (تاریخ، پارٹی، نوٹ)", manual: "مینول", material: "میٹیریل", roll: "رول", type: "کام کی قسم",
-    thappa: "ٹھپہ", sealer: "سیلر", size: "سائز", rollsUsed: "کتنے رول لگے", party: "پارٹی", optional: "(اختیاری)",
+    thappa: "ٹھپہ", sealer: "سیلر", patti: "پٹی", size: "سائز", rollsUsed: "کتنے رول لگے", party: "پارٹی", optional: "(اختیاری)",
     note: "نوٹ", date: "تاریخ", piecesMade: "کتنے پیس بنے", perRoll: "ایک رول سے {n} پیس", save: "انٹری محفوظ کریں", saved: "محفوظ ہو گئی ✔",
     noSizes: "اس کے لیے کوئی سائز نہیں — اونر سیٹ اپ میں ڈال سکتا ہے۔", noRolls: "اس میٹیریل کا کوئی رول نہیں۔",
     choose: "— منتخب کریں —", sizeText: "سائز", piecesManual: "کتنے پیس بنے", needRolls: "لگنے والے رول لکھیں۔",
@@ -562,7 +562,7 @@ function renderGuided(box) {
   // only show choices that actually have sizes set up; auto-pick when only one
   const specs = S.m.specs.filter((s) => s.active && s.material_id === g.mat && live.some((i) => i.roll_spec_id === s.id));
   if (g.mat && !specs.some((s) => s.id === g.spec)) { g.spec = specs.length === 1 ? specs[0].id : null; g.item = null; }
-  const types = ["thappa", "sealer"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
+  const types = ["thappa", "sealer", "patti"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
   if (g.spec && !types.includes(g.wt)) { g.wt = types.length === 1 ? types[0] : null; g.item = null; }
   const forType = live.filter((i) => i.roll_spec_id === g.spec && i.work_type === g.wt);
   const pids = [...new Set(forType.map(pKey))];
@@ -581,7 +581,7 @@ function renderGuided(box) {
       <div class="chips">${specs.map((s) => chip("spec", s.id, `<span class="num">${esc(s.spec)}</span>`, g.spec === s.id)).join("") || `<span class="muted">${t("noRolls")}</span>`}</div>` : ""}
     ${g.spec ? `<div class="step"><b>3</b>${t("type")}</div>
       <div class="chips">${types.map((w) => chip("wt", w, t(w), g.wt === w)).join("")}</div>` : ""}
-    ${g.wt ? `<div class="step"><b>4</b>${t("party")}</div>
+    ${g.wt && pids.some((id) => id !== 0) ? `<div class="step"><b>4</b>${t("party")}</div>
       <div class="chips">${pids.map((id) => chip("pty", id, pLabel(id), g.pty === id)).join("")}</div>` : ""}
     ${g.pty != null ? `<div class="step"><b>5</b>${t("size")}</div>
       <div class="chips">${items.map((i) => chip("item", i.id, `<span class="num">${esc(i.size_label)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ""}`, g.item === i.id)).join("") || `<span class="muted">${t("noSizes")}</span>`}</div>` : ""}
@@ -636,7 +636,7 @@ function renderManual(box) {
     </div>
     <div class="row">
       <label class="f"><span>${t("type")} ${t("optional")}</span><select id="m_wt">
-        <option value="">—</option>${["thappa", "sealer"].map((w) => `<option value="${w}" ${m.wt === w ? "selected" : ""}>${t(w)}</option>`).join("")}</select></label>
+        <option value="">—</option>${["thappa", "sealer", "patti"].map((w) => `<option value="${w}" ${m.wt === w ? "selected" : ""}>${t(w)}</option>`).join("")}</select></label>
       <label class="f"><span>${t("sizeText")}</span><input id="m_size" value="${esc(m.size || "")}" placeholder="10.50 x 12"></label>
     </div>
     <div class="row">
@@ -954,11 +954,11 @@ async function processGatePhoto(file, prog) {
 
 /* ---------------- FINISHED BAGS ---------------- */
 function bagTableHTML(rows) {
-  const sum = (k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
+  const sum = (k) => rows.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r[k] || 0), 0);
   return `<div class="scroll"><table class="tbl"><thead><tr><th>${t("party")}</th><th>${t("type")}</th>
       <th class="n">${t("bagOpening")}</th><th class="n">${t("bagsMade")}</th><th class="n">${t("ready")}</th>
       <th class="n">${t("bagsOut")}</th><th class="n">${t("inHand")}</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${esc(r.party)}</td><td>${t(r.work_type)}</td><td class="n">${N(Number(r.opening) + Number(r.added))}</td>
+    ${rows.map((r) => `<tr><td>${r.work_type === "patti" ? "—" : esc(r.party)}</td><td>${t(r.work_type)}</td><td class="n">${N(Number(r.opening) + Number(r.added))}</td>
       <td class="n">${N(r.made)}</td><td class="n">${N(Number(r.opening) + Number(r.added) + Number(r.made))}</td>
       <td class="n">${N(r.out)}</td><td class="n"><b>${N(r.closing)}</b></td></tr>`).join("")}
     <tr><td colspan="2"><b>${t("grandTotal")}</b></td><td class="n"><b>${N(sum("opening") + sum("added"))}</b></td><td class="n"><b>${N(sum("made"))}</b></td>
@@ -974,10 +974,10 @@ function extraHTML(rows) {
 }
 function bagHomeCard(rows) {
   if (!rows.length) return "";
-  const total = rows.reduce((a, r) => a + Number(r.closing || 0), 0);
+  const total = rows.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r.closing || 0), 0);
   return `<div class="card"><h2>🛍️ ${t("bagsInHand")}</h2>
-    <div class="stats">${rows.map((r) => `<div class="stat"><div class="v">${N(r.closing)}</div><div class="k">${esc(r.party)} · ${t(r.work_type)}</div></div>`).join("")}
-      <div class="stat"><div class="v">${N(total)}</div><div class="k">${t("grandTotal")}</div></div></div>
+    <div class="stats">${rows.map((r) => `<div class="stat"><div class="v">${N(r.closing)}</div><div class="k">${r.work_type === "patti" ? t("patti") : `${esc(r.party)} · ${t(r.work_type)}`}</div></div>`).join("")}
+      <div class="stat"><div class="v">${N(total)}</div><div class="k">${t("grandTotal")} (${t("bags")})</div></div></div>
     <p style="margin:10px 0 0"><button class="link" id="goBags">${t("open")} →</button></p></div>`;
 }
 function bagForm(prefix, title) {
@@ -986,7 +986,7 @@ function bagForm(prefix, title) {
     ${dateInput(prefix + "_date")}
     <div class="row">
       <label class="f"><span>${t("party")}</span><select id="${prefix}_party">${optionList(parties, null, (p) => p.name)}</select></label>
-      <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option></select></label>
+      <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option><option value="patti">${t("patti")}</option></select></label>
     </div>
     <div class="row">
       <label class="f"><span>${t("qty")}</span><input id="${prefix}_qty" type="number" inputmode="numeric" min="1" step="any"></label>
@@ -1012,16 +1012,17 @@ VIEWS.bags = async (el) => {
     ${bagForm("bp", "📦 " + t("addOpening"))}
     <div class="card"><h2>🗂️ ${t("recentMoves")}</h2>
       ${(mv.data || []).map((m) => `<div class="list-item"><div class="grow">
-        <div class="t">${m.kind === "out" ? "📤 " + t("bagsOut") : "📦 " + t("bagOpening")} · ${esc(partyName(m.party_id))} · ${t(m.work_type)}</div>
+        <div class="t">${m.kind === "out" ? "📤 " + t("bagsOut") : "📦 " + t("bagOpening")} · ${m.party_id ? esc(partyName(m.party_id)) + " · " : ""}${t(m.work_type)}</div>
         <div class="muted"><b>${N(m.qty)}</b> · <span class="num">${esc(m.entry_date)}</span>${m.note ? " · " + esc(m.note) : ""}</div></div>
         ${isOwner() ? `<button class="btn sm bad" data-delbag="${m.id}">${t("delete")}</button>` : ""}</div>`).join("") || `<p class="muted">${t("noEntries")}</p>`}
     </div>`;
   const save = async (prefix, kind) => {
-    const party = numOrNull($(`#${prefix}_party`).value), qty = numOrNull($(`#${prefix}_qty`).value);
-    if (!party || !(qty > 0)) return toast(t("required"), "bad");
+    const wt = $(`#${prefix}_wt`).value;
+    const party = wt === "patti" ? null : numOrNull($(`#${prefix}_party`).value), qty = numOrNull($(`#${prefix}_qty`).value);
+    if ((wt !== "patti" && !party) || !(qty > 0)) return toast(t("required"), "bad");
     const btn = $(`#${prefix}_save`); busy(btn, true);
     const { error } = await sb.from("bag_moves").insert({ entry_date: readDate(prefix + "_date"), party_id: party,
-      work_type: $(`#${prefix}_wt`).value, kind, qty, note: $(`#${prefix}_note`).value.trim() || null });
+      work_type: wt, kind, qty, note: $(`#${prefix}_note`).value.trim() || null });
     busy(btn, false);
     if (error) return fail(error);
     toast(t("saved"), "ok"); refresh();
@@ -1222,7 +1223,7 @@ function makePdf(kind, label, d) {
     doc.setFontSize(13); doc.text("3. Pieces by size", 40, y);
     doc.autoTable({
       startY: y + 8, head: [["Material", "Roll", "Type", "Party", "Size", "Rolls used", "Pieces"]],
-      body: pi.map((r) => [r.material, r.spec, r.work_type ? (r.work_type === "thappa" ? "Thappa" : "Sealer") : "-", r.party || "-", r.size_label, f(r.rolls), f(r.pieces)]),
+      body: pi.map((r) => [r.material, r.spec, r.work_type ? ({ thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type] || r.work_type) : "-", r.party || "-", r.size_label, f(r.rolls), f(r.pieces)]),
       theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
       columnStyles: { 5: { halign: "right" }, 6: { halign: "right" } },
     });
@@ -1234,13 +1235,13 @@ function makePdf(kind, label, d) {
   if (bags.length) {
     if (y > 700) { doc.addPage(); y = 50; }
     doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(30); doc.text("4. Finished bags", 40, y);
-    const sum = (k) => bags.reduce((a, r) => a + Number(r[k] || 0), 0);
+    const sum = (k) => bags.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r[k] || 0), 0);
     doc.autoTable({
       startY: y + 8, head: [["Party", "Type", "Opening", "Made", "Total ready", "Out", "In hand (c/f)", "Extra pcs"]],
-      body: [...bags.map((r) => [r.party, r.work_type === "thappa" ? "Thappa" : "Sealer", f(Number(r.opening) + Number(r.added)), f(r.made),
+      body: [...bags.map((r) => [r.work_type === "patti" ? "-" : r.party, { thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type], f(Number(r.opening) + Number(r.added)), f(r.made),
           f(Number(r.opening) + Number(r.added) + Number(r.made)), f(r.out), f(r.closing),
           [r.extra_pvc > 0 ? `PVC ${f(r.extra_pvc)}` : "", r.extra_frosty > 0 ? `Frosty ${f(r.extra_frosty)}` : ""].filter(Boolean).join(", ") || "-"]),
-        [{ content: "GRAND TOTAL", colSpan: 2, styles: { fontStyle: "bold" } },
+        [{ content: "GRAND TOTAL (bags)", colSpan: 2, styles: { fontStyle: "bold" } },
           { content: f(sum("opening") + sum("added")), styles: { fontStyle: "bold" } }, { content: f(sum("made")), styles: { fontStyle: "bold" } },
           { content: f(sum("opening") + sum("added") + sum("made")), styles: { fontStyle: "bold" } }, { content: f(sum("out")), styles: { fontStyle: "bold" } },
           { content: f(sum("closing")), styles: { fontStyle: "bold" } }, ""]],
@@ -1288,7 +1289,7 @@ VIEWS.setup = async (el) => {
       <h3>${t("add")}</h3>
       ${specPickers("ni")}
       <div class="row">
-        <label class="f"><span>${t("type")}</span><select id="ni_wt"><option value="thappa">${t("thappa")}</option><option value="sealer">${t("sealer")}</option></select></label>
+        <label class="f"><span>${t("type")}</span><select id="ni_wt"><option value="thappa">${t("thappa")}</option><option value="sealer">${t("sealer")}</option><option value="patti">${t("patti")}</option></select></label>
         <label class="f"><span>${t("party")}</span><select id="ni_party">${optionList(S.m.parties.filter((p) => p.active), null, (p) => p.name)}</select></label>
       </div>
       <label class="f"><span>${t("size")}</span><input id="ni_size" placeholder="10.50 x 12" dir="ltr"></label>
