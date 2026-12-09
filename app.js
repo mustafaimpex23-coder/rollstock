@@ -75,7 +75,7 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
-    bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
     bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
@@ -126,7 +126,7 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
-    bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
     bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
@@ -216,7 +216,7 @@ async function loadMasters() {
 const matById = (id) => S.m.materials.find((x) => x.id === id);
 const matName = (id) => { const m = matById(id); return m ? (S.lang === "ur" && m.name_ur ? m.name_ur : m.name) : "?"; };
 const specById = (id) => S.m.specs.find((s) => s.id === id);
-const specHTML = (id) => { const s = specById(id); return s ? `${esc(matName(s.material_id))} <span class="num">${esc(s.spec)}</span>` : "<span class='muted'>?</span>"; };
+const specHTML = (id) => { const s = specById(id); return !s ? "<span class='muted'>?</span>" : s.spec.includes("+") ? esc(specDisp(s)) : `${esc(matName(s.material_id))} <span class="num">${esc(s.spec)}</span>`; };
 const partyName = (id) => S.m.parties.find((p) => p.id === id)?.name || "";
 const activeMats = () => S.m.materials.filter((m) => m.active);
 const matKey = (id) => { const n = (matById(id)?.name || "").toLowerCase(); return n.includes("frost") ? "frosty" : n.includes("pvc") ? "pvc" : n; };
@@ -330,12 +330,12 @@ async function logout() {
 
 /* ---------------- shell / navigation ---------------- */
 const NAV = {
-  owner: ["home", "entry", "stockin", "bags", "entries", "reports", "setup", "users"],
-  accountant: ["home", "entry", "stockin", "bags", "entries", "reports"],
+  owner: ["register", "entry", "stockin", "entries", "reports", "setup", "users"],
+  accountant: ["register", "entry", "stockin", "entries", "reports"],
   supervisor: ["entry"],
   gate: ["gate"],
 };
-const ICONS = { bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
+const ICONS = { register: "📒", bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
 
 function renderShell() {
   const items = NAV[role()] || [];
@@ -385,7 +385,7 @@ async function lowBannerHTML() {
   const { data } = await sb.rpc("low_stock");
   if (!data || !data.length) return "";
   return `<div class="alert">⚠️ <b>${t("lowStock")}</b><br>${data.map((r) =>
-    `${esc(S.lang === "ur" && r.material_ur ? r.material_ur : r.material)} <span class="num">${esc(r.spec)}</span>: <b>${N(r.balance)}</b> ${t("rollsWord")}`).join("<br>")}</div>`;
+    `${r.spec.includes("+") ? esc(specText(r.material, r.spec)) : `${esc(S.lang === "ur" && r.material_ur ? r.material_ur : r.material)} <span class="num">${esc(r.spec)}</span>`}: <b>${N(r.balance)}</b> ${t("rollsWord")}`).join("<br>")}</div>`;
 }
 function swReady() {
   return Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 4000))]);
@@ -557,61 +557,63 @@ async function renderEntryList() {
   bindProdEdit(box, data);
 }
 
+// combined stock names: "9/50+9/54+…" → "Patti rolls (9)", "12/60+12/54+…" → "PVC rolls (all sizes)"
+const specText = (mat, spec) => {
+  if (!spec || !spec.includes("+")) return spec || "";
+  if (/^(9|10)\//.test(spec)) return S.lang === "ur" ? "پٹی رول (9)" : "Patti rolls (9)";
+  return S.lang === "ur" ? `${mat === "Frosty" ? "فراسٹی" : "پی وی سی"} رول (سب سائز)` : `${mat} rolls (all sizes)`;
+};
+const specDisp = (sp) => (sp ? specText(matById(sp.material_id)?.name, sp.spec) : "");
 function captureGuided() {
   const g = S.g;
   if ($("#g_date")) g.date = $("#g_date").value;
   if ($("#g_rolls")) g.rolls = $("#g_rolls").value;
+  if ($("#g_party")) g.party = numOrNull($("#g_party").value);
   if ($("#g_note")) g.note = $("#g_note").value;
 }
-/* Step by step: Material → Roll → Thappa/Sealer → Party → Size → Rolls used */
+/* Simple, like the register book: Material → Roll → Sealer / Thappa / Patti → how many rolls */
 function renderGuided(box) {
   const g = S.g;
   const live = S.m.items.filter((i) => i.active);
-  const pKey = (i) => i.party_id || 0;               // 0 = sizes with no party
-  // only show choices that actually have sizes set up; auto-pick when only one
-  const specs = S.m.specs.filter((s) => s.active && s.material_id === g.mat && live.some((i) => i.roll_spec_id === s.id));
-  if (g.mat && !specs.some((s) => s.id === g.spec)) { g.spec = specs.length === 1 ? specs[0].id : null; g.item = null; }
-  const types = ["thappa", "sealer", "patti"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
+  const specs = S.m.specs.filter((x) => x.active && x.material_id === g.mat && live.some((i) => i.roll_spec_id === x.id));
+  if (g.mat && !specs.some((x) => x.id === g.spec)) { g.spec = specs.length === 1 ? specs[0].id : null; g.item = null; }
+  const types = ["sealer", "thappa", "patti"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
   if (g.spec && !types.includes(g.wt)) { g.wt = types.length === 1 ? types[0] : null; g.item = null; }
-  const forType = live.filter((i) => i.roll_spec_id === g.spec && i.work_type === g.wt);
-  const pids = [...new Set(forType.map(pKey))];
-  if (g.wt && !pids.includes(g.pty)) { g.pty = pids.length === 1 ? pids[0] : null; g.item = null; }
-  const items = forType.filter((i) => pKey(i) === g.pty)
+  const items = live.filter((i) => i.roll_spec_id === g.spec && i.work_type === g.wt)
     .sort((a, b) => a.size_label.localeCompare(b.size_label, undefined, { numeric: true }));
-  if (g.pty != null && items.length === 1 && !g.item) g.item = items[0].id;
+  if (g.item && !items.some((i) => i.id === g.item)) g.item = null;
+  if (g.wt && items.length === 1) g.item = items[0].id;
   const item = S.m.items.find((i) => i.id === g.item);
   const pcsFor = (r) => (item ? Math.round((parseFloat(r) || 0) * Number(item.pieces_per_roll)) : 0);
-  const pLabel = (id) => (id ? esc(partyName(id)) : "—");
+  let n = 3;
   box.innerHTML = `
     ${dateInput("g_date", g.date)}
     <div class="step"><b>1</b>${t("material")}</div>
     <div class="chips">${activeMats().map((m) => chip("mat", m.id, esc(matName(m.id)), g.mat === m.id)).join("")}</div>
     ${g.mat ? `<div class="step"><b>2</b>${t("roll")}</div>
-      <div class="chips">${specs.map((s) => chip("spec", s.id, `<span class="num">${esc(s.spec)}</span>`, g.spec === s.id)).join("") || `<span class="muted">${t("noRolls")}</span>`}</div>` : ""}
+      <div class="chips">${specs.map((x) => chip("spec", x.id, `<span class="num">${esc(specDisp(x))}</span>`, g.spec === x.id)).join("") || `<span class="muted">${t("noRolls")}</span>`}</div>` : ""}
     ${g.spec ? `<div class="step"><b>3</b>${t("type")}</div>
       <div class="chips">${types.map((w) => chip("wt", w, t(w), g.wt === w)).join("")}</div>` : ""}
-    ${g.wt && pids.some((id) => id !== 0) ? `<div class="step"><b>4</b>${t("party")}</div>
-      <div class="chips">${pids.map((id) => chip("pty", id, pLabel(id), g.pty === id)).join("")}</div>` : ""}
-    ${g.pty != null ? `<div class="step"><b>5</b>${t("size")}</div>
-      <div class="chips">${items.map((i) => chip("item", i.id, `<span class="num">${esc(i.size_label)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ""}`, g.item === i.id)).join("") || `<span class="muted">${t("noSizes")}</span>`}</div>` : ""}
+    ${g.wt && items.length > 1 ? `<div class="step"><b>${++n}</b>${t("size")}</div>
+      <div class="chips">${items.map((i) => chip("item", i.id, `<span class="num">${esc(i.size_label)}</span>`, g.item === i.id)).join("")}</div>` : ""}
     ${item ? `
-      <div class="step"><b>6</b>${t("rollsUsed")}</div>
+      <div class="step"><b>${++n}</b>${t("rollsUsed")}</div>
       <label class="f"><input id="g_rolls" type="number" inputmode="decimal" step="any" min="0" value="${esc(g.rolls || "")}" placeholder="0"></label>
       <div class="calc"><div class="muted">${t("piecesMade")}</div><div class="big num" id="g_pcs">${fmt(pcsFor(g.rolls))}</div>
         <div class="muted">${t("perRoll", { n: fmt(item.pieces_per_roll) })}</div></div>
+      ${partySelect("g_party", g.party)}
       <label class="f"><span>${t("note")} ${t("optional")}</span><input id="g_note" value="${esc(g.note || "")}"></label>
       <button class="btn block" id="g_save">${t("save")}</button>` : ""}`;
 
   $$(".chip", box).forEach((c) => (c.onclick = () => {
     captureGuided();
     const k = c.dataset.k, v = k === "wt" ? c.dataset.v : Number(c.dataset.v);
-    if (k === "mat") { if (g.mat !== v) { g.spec = null; g.wt = null; g.pty = null; g.item = null; } g.mat = v; }
-    if (k === "spec") { if (g.spec !== v) { g.pty = null; g.item = null; } g.spec = v; }
-    if (k === "wt") { if (g.wt !== v) { g.pty = null; g.item = null; } g.wt = v; }
-    if (k === "pty") { if (g.pty !== v) g.item = null; g.pty = v; }
+    if (k === "mat") { if (g.mat !== v) { g.spec = null; g.wt = null; g.item = null; } g.mat = v; }
+    if (k === "spec") { if (g.spec !== v) { g.wt = null; g.item = null; } g.spec = v; }
+    if (k === "wt") { if (g.wt !== v) g.item = null; g.wt = v; }
     if (k === "item") g.item = v;
     renderGuided(box);
-    if (k === "item") $("#g_rolls")?.focus();
+    $("#g_rolls")?.focus();
   }));
   const rIn = $("#g_rolls");
   if (rIn) rIn.oninput = () => { $("#g_pcs").textContent = fmt(pcsFor(rIn.value)); };
@@ -624,7 +626,7 @@ function renderGuided(box) {
     const { error } = await sb.from("production_entries").insert({
       entry_date: readDate("g_date"), mode: "guided", roll_spec_id: g.spec, cut_item_id: item.id,
       work_type: g.wt, size_label: item.size_label, rolls_used: rolls, pieces: pcsFor(rolls),
-      party_id: item.party_id || null, note: (g.note || "").trim() || null,
+      party_id: g.party || null, note: (g.note || "").trim() || null,
     });
     busy(sv, false);
     if (error) return fail(error);
@@ -641,7 +643,7 @@ function renderManual(box) {
     ${dateInput("m_date", m.date)}
     <div class="row">
       <label class="f"><span>${t("material")}</span><select id="m_mat">${optionList(activeMats(), m.mat, (x) => matName(x.id))}</select></label>
-      <label class="f"><span>${t("roll")}</span><select id="m_spec">${optionList(specs, m.spec, (x) => x.spec)}</select></label>
+      <label class="f"><span>${t("roll")}</span><select id="m_spec">${optionList(specs, m.spec ?? (specs.length === 1 ? specs[0].id : null), (x) => specDisp(x))}</select></label>
     </div>
     <div class="row">
       <label class="f"><span>${t("type")} ${t("optional")}</span><select id="m_wt">
@@ -698,16 +700,17 @@ function siLine(r) {
 }
 function specPickers(prefix, matId, specId) {
   const specs = S.m.specs.filter((s) => s.active && s.material_id === matId);
+  if (!specId && specs.length === 1) specId = specs[0].id;
   return `<div class="row">
     <label class="f"><span>${t("material")}</span><select id="${prefix}_mat">${optionList(activeMats(), matId, (x) => matName(x.id))}</select></label>
-    <label class="f"><span>${t("roll")}</span><select id="${prefix}_spec">${optionList(specs, specId, (x) => x.spec)}</select></label>
+    <label class="f"><span>${t("roll")}</span><select id="${prefix}_spec">${optionList(specs, specId, (x) => specDisp(x))}</select></label>
   </div>`;
 }
 function bindSpecPickers(root, prefix) {
   const mSel = $(`#${prefix}_mat`, root), sSel = $(`#${prefix}_spec`, root);
   mSel.onchange = () => {
     const specs = S.m.specs.filter((s) => s.active && s.material_id === Number(mSel.value));
-    sSel.innerHTML = optionList(specs, null, (x) => x.spec);
+    sSel.innerHTML = optionList(specs, specs.length === 1 ? specs[0].id : null, (x) => specDisp(x));
   };
 }
 const partyDatalist = () => `<datalist id="partyList">${S.m.parties.filter((p) => p.active).map((p) => `<option value="${esc(p.name)}">`).join("")}</datalist>`;
@@ -965,6 +968,105 @@ async function processGatePhoto(file, prog) {
   return recs;
 }
 
+/* ---------------- REGISTER (same pattern as the paper stock book) ---------------- */
+const bookOf = (specId) => {
+  const sp = specById(specId);
+  if (!sp) return "pvc";
+  if (matKey(sp.material_id) === "frosty") return "frosty";
+  return /^(9|10)\//.test(sp.spec) ? "patti" : "pvc";
+};
+function cutText(r, en) {
+  const sp = specById(r.roll_spec_id), item = S.m.items.find((i) => i.id === r.cut_item_id);
+  const tr = (w) => (en ? { sealer: "Sealer", thappa: "Thappa", patti: "Patti" }[w] : t(w));
+  const what = item?.size_label || r.size_label || (r.work_type ? tr(r.work_type) : "");
+  const party = partyName(r.party_id);
+  return `${fmt(r.rolls_used)} Roll ${what}${party ? " " + party : ""}${r.note ? " (" + r.note + ")" : ""}`;
+}
+const BOOKS = ["frosty", "pvc", "patti"];
+const BOOK_EN = { frosty: "Frosty", pvc: "PVC", patti: "Patti (9 rolls)" };
+async function loadBooks(a, b) {
+  const [rep, si, pe] = await Promise.all([
+    sb.rpc("period_report", { p_start: a, p_end: b }),
+    sb.from("stock_in").select("*").gte("entry_date", a).lte("entry_date", b).neq("status", "needs_review"),
+    sb.from("production_entries").select("*").gte("entry_date", a).lte("entry_date", b),
+  ]);
+  for (const x of [rep, si, pe]) if (x.error) throw x.error;
+  const findSpec = (mat, spec) => S.m.specs.find((x) => x.spec === spec && matById(x.material_id)?.name === mat);
+  const books = {};
+  BOOKS.forEach((k) => (books[k] = { opening: 0, rows: [], inSum: 0, cutSum: 0, pcs: 0, byType: {} }));
+  (rep.data.specs || []).forEach((r) => { const x = findSpec(r.material, r.spec); if (x) books[bookOf(x.id)].opening += Number(r.opening); });
+  const all = [
+    ...si.data.filter((r) => r.roll_spec_id).map((r) => ({ kind: "in", date: r.entry_date, ts: r.created_at, r })),
+    ...pe.data.map((r) => ({ kind: "cut", date: r.entry_date, ts: r.created_at, r })),
+  ].sort((x, y) => x.date.localeCompare(y.date) || String(x.ts).localeCompare(String(y.ts)));
+  const run = {}; BOOKS.forEach((k) => (run[k] = books[k].opening));
+  all.forEach((x) => {
+    const k = bookOf(x.r.roll_spec_id), bk = books[k];
+    if (x.kind === "in") {
+      run[k] += Number(x.r.rolls); bk.inSum += Number(x.r.rolls);
+      bk.rows.push({ ...x, inRolls: Number(x.r.rolls), rem: run[k] });
+    } else {
+      run[k] -= Number(x.r.rolls_used); bk.cutSum += Number(x.r.rolls_used); bk.pcs += Number(x.r.pieces);
+      const w = x.r.work_type || "other"; bk.byType[w] = (bk.byType[w] || 0) + Number(x.r.pieces);
+      bk.rows.push({ ...x, pcs: Number(x.r.pieces), total: bk.pcs, rem: run[k] });
+    }
+  });
+  BOOKS.forEach((k) => (books[k].closing = run[k]));
+  return { books, si: si.data, pe: pe.data };
+}
+function booksSummaryHTML(books) {
+  const grand = BOOKS.reduce((a, k) => a + books[k].pcs, 0);
+  return `<div class="scroll"><table class="tbl"><thead><tr><th></th><th class="n">${t("openingStock")}</th><th class="n">${t("colIn")}</th>
+      <th class="n">${t("used")}</th><th class="n">${t("colRem")}</th><th class="n">${t("colTotal")}</th></tr></thead><tbody>
+    ${BOOKS.map((k) => `<tr><td><b>${t("book" + k[0].toUpperCase() + k.slice(1))}</b></td><td class="n">${N(books[k].opening)}</td>
+      <td class="n">${N(books[k].inSum)}</td><td class="n">${N(books[k].cutSum)}</td><td class="n"><b>${N(books[k].closing)}</b></td><td class="n"><b>${N(books[k].pcs)}</b></td></tr>`).join("")}
+    <tr><td colspan="5"><b>${t("grandTotal")} — ${t("pieces")}</b></td><td class="n"><b>${N(grand)}</b></td></tr>
+  </tbody></table></div>`;
+}
+VIEWS.register = async (el) => {
+  S.regBook ||= "frosty";
+  S.regMonth ||= thisMonth();
+  const [a, b] = monthRange(S.regMonth);
+  const [low, data, push] = await Promise.all([lowBannerHTML(), loadBooks(a, b), pushCardHTML()]);
+  const bk = data.books[S.regBook];
+  const d2 = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+  const body = bk.rows.map((x) => x.kind === "in"
+    ? `<tr class="reg-in" data-si="${x.r.id}"><td class="num">${d2(x.date)}</td><td class="n"><b>+${N(x.inRolls)}</b></td>
+        <td><span class="num">${esc(specDisp(specById(x.r.roll_spec_id)))}</span>${x.r.party_name ? " (" + esc(x.r.party_name) + ")" : ""}</td>
+        <td class="n">—</td><td class="n">—</td><td class="n"><b>${N(x.rem)}</b></td></tr>`
+    : `<tr data-edit-prod="${x.r.id}"><td class="num">${d2(x.date)}</td><td></td><td>${esc(cutText(x.r))}</td>
+        <td class="n">${N(x.pcs)}</td><td class="n">${N(x.total)}</td><td class="n"><b>${N(x.rem)}</b></td></tr>`).join("");
+  el.innerHTML = `${low}
+    <div class="card">
+      <div class="row"><label class="f"><span>${t("month")}</span><input type="month" id="rg_month" value="${S.regMonth}" max="${thisMonth()}"></label></div>
+      <h2>📊 ${monthName(S.regMonth)}</h2>
+      <div class="stats">${BOOKS.map((k) => `<div class="stat"><div class="v">${N(data.books[k].pcs)}</div>
+        <div class="k">${t("book" + k[0].toUpperCase() + k.slice(1))} ${t("pcs")} · ${t("colRem")}: ${N(data.books[k].closing)}</div></div>`).join("")}</div>
+    </div>
+    <div class="card">
+      <div class="tabs">${BOOKS.map((k) => `<button data-b="${k}" class="${S.regBook === k ? "on" : ""}">${t("book" + k[0].toUpperCase() + k.slice(1))}</button>`).join("")}</div>
+      <div class="scroll"><table class="tbl reg">
+        <thead><tr><th>${t("date")}</th><th class="n">${t("colIn")}</th><th>${t("colCut")}</th><th class="n">${t("colDaily")}</th><th class="n">${t("colTotal")}</th><th class="n">${t("colRem")}</th></tr></thead>
+        <tbody>
+          <tr class="reg-open"><td class="num">${d2(a)}</td><td></td><td><b>${t("openingStock")}</b></td><td></td><td></td><td class="n"><b>${N(bk.opening)}</b></td></tr>
+          ${body || `<tr><td colspan="6" class="muted">${t("noEntries")}</td></tr>`}
+          <tr class="reg-total"><td></td><td class="n"><b>+${N(bk.inSum)}</b></td><td><b>${t("monthEnd")}: ${N(bk.cutSum)} ${t("rollsWord")}</b></td><td></td>
+            <td class="n"><b>${N(bk.pcs)}</b></td><td class="n"><b>${N(bk.closing)}</b></td></tr>
+        </tbody></table></div>
+      ${Object.keys(bk.byType).length > 1 ? `<div class="stats" style="margin-top:12px">${Object.entries(bk.byType).map(([k, v]) =>
+        `<div class="stat"><div class="v">${N(v)}</div><div class="k">${k === "other" ? t("manual") : t(k)} ${t("pcs")}</div></div>`).join("")}</div>` : ""}
+      ${isOwner() ? `<p class="muted">${t("tapEdit")}</p>` : ""}
+    </div>
+    ${push ? `<div class="card">${push}</div>` : ""}`;
+  $$(".tabs button", el).forEach((x) => (x.onclick = () => { S.regBook = x.dataset.b; refresh(); }));
+  $("#rg_month").onchange = (e) => { if (e.target.value) { S.regMonth = e.target.value; refresh(); } };
+  bindPushBtn();
+  if (isOwner()) {
+    $$("tr[data-edit-prod]", el).forEach((tr) => (tr.onclick = () => editProd(data.pe.find((r) => r.id == tr.dataset.editProd))));
+    $$("tr[data-si]", el).forEach((tr) => (tr.onclick = () => editStockIn(data.si.find((r) => r.id == tr.dataset.si))));
+  }
+};
+
 /* ---------------- FINISHED BAGS (simple: by type, no party) ---------------- */
 const tLabel = (w) => t(w) + (w === "patti" ? "" : " " + t("bags").toLowerCase());
 function bagTableHTML(rows) {
@@ -1100,7 +1202,7 @@ VIEWS.reports = async (el) => {
     <div class="card"><h2>📦 ${t("liveStock")}</h2>
       <div class="scroll"><table class="tbl"><thead><tr><th>${t("material")}</th><th>${t("roll")}</th><th class="n">${t("received")}</th><th class="n">${t("used")}</th><th class="n">${t("rollsRemaining")}</th></tr></thead>
       <tbody>${(stock.data || []).map((r) => `<tr class="${Number(r.balance) <= Number(r.low_limit) ? "low" : ""}"><td>${esc(S.lang === "ur" && r.material_ur ? r.material_ur : r.material)}</td>
-        <td class="num">${esc(r.spec)}</td><td class="n">${N(r.received)}</td><td class="n">${N(r.used)}</td><td class="n"><b>${N(r.balance)}</b></td></tr>`).join("")}</tbody></table></div>
+        <td>${esc(specText(r.material, r.spec))}</td><td class="n">${N(r.received)}</td><td class="n">${N(r.used)}</td><td class="n"><b>${N(r.balance)}</b></td></tr>`).join("")}</tbody></table></div>
     </div>
     <div class="card"><h2>🗓️ ${t("closeMonth")}</h2>
       <div class="row"><label class="f"><span>${t("month")}</span><input type="month" id="c_month" value="${defMonth}" max="${thisMonth()}"></label>
@@ -1126,21 +1228,19 @@ VIEWS.reports = async (el) => {
     const [a, b] = kind === "year" ? [`${period}-01-01`, `${period}-12-31`] : monthRange(period);
     const out = $(kind === "year" ? "#y_out" : "#c_out");
     out.innerHTML = `<p class="muted">…</p>`;
-    const [{ data, error }, bg] = await Promise.all([
-      sb.rpc("period_report", { p_start: a, p_end: b }),
-      sb.rpc("bag_report", { p_start: a, p_end: b }),
-    ]);
-    if (error) { out.innerHTML = ""; return fail(error); }
-    data.bags = bg.data || [];
+    let bk;
+    try { bk = await loadBooks(a, b); } catch (e) { out.innerHTML = ""; return fail(e); }
+    const data = { start: a, end: b, summary: Object.fromEntries(BOOKS.map((k) => [k, {
+      opening: bk.books[k].opening, in: bk.books[k].inSum, used: bk.books[k].cutSum, closing: bk.books[k].closing, pieces: bk.books[k].pcs }])) };
     const done = closedSet.has(period);
-    out.innerHTML = reportTablesHTML(data) +
+    out.innerHTML = booksSummaryHTML(bk.books) + `<p class="muted">${t("cf")}</p>` +
       (done ? `<div class="info">${t("alreadyClosed")}</div>` : `<button class="btn block" id="${kind}_save">${t("closeSave")}</button>`);
     const sv = $(`#${kind}_save`);
     if (sv) sv.onclick = async () => {
       busy(sv, true);
       try {
         const label = kind === "year" ? period : monthName(period);
-        const blob = makePdf(kind, label, data);
+        const blob = makePdf(kind, label, a, b, bk.books);
         const path = `${kind}-${period}.pdf`;
         const up = await sb.storage.from("reports").upload(path, blob, { contentType: "application/pdf", upsert: true });
         if (up.error) throw up.error;
@@ -1177,94 +1277,59 @@ function openPdfBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function makePdf(kind, label, d) {
+function makePdf(kind, label, start, end, books) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
   const f = (n) => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
   const brand = [15, 76, 92];
+  const d2 = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}`;
 
   doc.setFillColor(...brand); doc.rect(0, 0, W, 74, "F");
   doc.setTextColor(255); doc.setFont("helvetica", "bold"); doc.setFontSize(18);
   doc.text(`${C.BUSINESS_NAME} - Roll Stock`, 40, 34);
   doc.setFont("helvetica", "normal"); doc.setFontSize(11);
-  doc.text(`${kind === "year" ? "Year-end closing" : "Month closing"}: ${label}    (${d.start} to ${d.end})`, 40, 56);
+  doc.text(`${kind === "year" ? "Year-end closing" : "Month closing"}: ${label}    (${d2(start)} to ${d2(end)})`, 40, 56);
   doc.setTextColor(30);
 
-  // 1. Rolls
-  const specs = d.specs || [];
-  const mats = [...new Set(specs.map((r) => r.material))];
-  const body = [];
-  mats.forEach((m) => {
-    const rows = specs.filter((r) => r.material === m);
-    rows.forEach((r) => body.push([r.material, r.spec, f(r.opening), f(r.received), f(r.used), f(r.closing)]));
-    const s = (k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
-    body.push([{ content: `${m} total`, colSpan: 2, styles: { fontStyle: "bold" } },
-      { content: f(s("opening")), styles: { fontStyle: "bold" } }, { content: f(s("received")), styles: { fontStyle: "bold" } },
-      { content: f(s("used")), styles: { fontStyle: "bold" } }, { content: f(s("closing")), styles: { fontStyle: "bold" } }]);
-  });
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("1. Roll stock", 40, 100);
+  // Summary
+  const grand = BOOKS.reduce((a, k) => a + books[k].pcs, 0);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("Summary", 40, 100);
   doc.autoTable({
-    startY: 108, head: [["Material", "Roll", "Opening", "Received", "Used", "Closing (c/f)"]],
-    body: body.length ? body : [["-", "-", "0", "0", "0", "0"]],
+    startY: 108, head: [["", "Stock in hand", "In", "Used", "Remaining rolls (c/f)", "Total pcs"]],
+    body: [...BOOKS.map((k) => [BOOK_EN[k], f(books[k].opening), f(books[k].inSum), f(books[k].cutSum), f(books[k].closing), f(books[k].pcs)]),
+      [{ content: "GRAND TOTAL PIECES", colSpan: 5, styles: { fontStyle: "bold" } }, { content: f(grand), styles: { fontStyle: "bold" } }]],
     theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 10, cellPadding: 5 },
-    columnStyles: { 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" }, 5: { halign: "right", fontStyle: "bold" } },
+    columnStyles: { 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right", fontStyle: "bold" }, 5: { halign: "right", fontStyle: "bold" } },
   });
 
-  // 2. Pieces by material
-  let y = doc.lastAutoTable.finalY + 26;
-  const pm = d.pieces_by_material || [];
-  const tot = pm.reduce((a, r) => a + Number(r.pieces || 0), 0);
-  const totR = pm.reduce((a, r) => a + Number(r.rolls || 0), 0);
-  doc.setFontSize(13); doc.text("2. Pieces made", 40, y);
-  doc.autoTable({
-    startY: y + 8, head: [["Material", "Rolls used", "Pieces made"]],
-    body: [...pm.map((r) => [r.material, f(r.rolls), f(r.pieces)]),
-      [{ content: "TOTAL", styles: { fontStyle: "bold" } }, { content: f(totR), styles: { fontStyle: "bold" } }, { content: f(tot), styles: { fontStyle: "bold" } }]],
-    theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 10, cellPadding: 5 },
-    columnStyles: { 1: { halign: "right" }, 2: { halign: "right" } },
+  // One register per book — same as the paper book
+  BOOKS.forEach((k) => {
+    const bk = books[k];
+    if (!bk.rows.length && !bk.opening) return;
+    let y = doc.lastAutoTable.finalY + 28;
+    if (y > 720) { doc.addPage(); y = 50; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text(`${BOOK_EN[k]} Stock`, 40, y);
+    doc.autoTable({
+      startY: y + 8, head: [["Date", "In", "Daily cutting", "Daily pcs", "Total pcs", "Remaining rolls"]],
+      body: [
+        [d2(start), "", { content: "Stock in hand", styles: { fontStyle: "bold" } }, "", "", { content: f(bk.opening), styles: { fontStyle: "bold" } }],
+        ...bk.rows.map((x) => x.kind === "in"
+          ? [d2(x.date), "+" + f(x.inRolls), specDisp(specById(x.r.roll_spec_id)) + (x.r.party_name ? ` (${x.r.party_name})` : ""), "-", "-", f(x.rem)]
+          : [d2(x.date), "", cutText(x.r, true), f(x.pcs), f(x.total), f(x.rem)]),
+        [{ content: `Month end: ${f(bk.cutSum)} rolls used`, colSpan: 2, styles: { fontStyle: "bold" } }, "",
+          "", { content: f(bk.pcs), styles: { fontStyle: "bold" } }, { content: f(bk.closing), styles: { fontStyle: "bold" } }],
+      ],
+      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
+      columnStyles: { 1: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" }, 5: { halign: "right", fontStyle: "bold" } },
+    });
   });
 
-  // 3. Pieces by size
-  y = doc.lastAutoTable.finalY + 26;
-  const pi = d.pieces_by_item || [];
-  if (pi.length) {
-    if (y > 740) { doc.addPage(); y = 50; }
-    doc.setFontSize(13); doc.text("3. Pieces by size", 40, y);
-    doc.autoTable({
-      startY: y + 8, head: [["Material", "Roll", "Type", "Party", "Size", "Rolls used", "Pieces"]],
-      body: pi.map((r) => [r.material, r.spec, r.work_type ? ({ thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type] || r.work_type) : "-", r.party || "-", r.size_label, f(r.rolls), f(r.pieces)]),
-      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
-      columnStyles: { 5: { halign: "right" }, 6: { halign: "right" } },
-    });
-    y = doc.lastAutoTable.finalY + 22;
-  }
-
-  // 4. Finished bags
-  const bags = d.bags || [];
-  if (bags.length) {
-    if (y > 700) { doc.addPage(); y = 50; }
-    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(30); doc.text("4. Finished bags", 40, y);
-    const sum = (k) => bags.filter((r) => r.work_type !== "patti").reduce((a, r) => a + Number(r[k] || 0), 0);
-    doc.autoTable({
-      startY: y + 8, head: [["", "Type", "Opening", "Made", "Total ready", "Out", "In hand (c/f)", "Extra pcs"]],
-      body: [...bags.map((r) => [r.work_type === "patti" ? "Patti" : "Bags", { thappa: "Thappa", sealer: "Sealer", patti: "Patti" }[r.work_type], f(Number(r.opening) + Number(r.added)), f(r.made),
-          f(Number(r.opening) + Number(r.added) + Number(r.made)), f(r.out), f(r.closing),
-          [r.extra_pvc > 0 ? `PVC ${f(r.extra_pvc)}` : "", r.extra_frosty > 0 ? `Frosty ${f(r.extra_frosty)}` : ""].filter(Boolean).join(", ") || "-"]),
-        [{ content: "GRAND TOTAL (bags)", colSpan: 2, styles: { fontStyle: "bold" } },
-          { content: f(sum("opening") + sum("added")), styles: { fontStyle: "bold" } }, { content: f(sum("made")), styles: { fontStyle: "bold" } },
-          { content: f(sum("opening") + sum("added") + sum("made")), styles: { fontStyle: "bold" } }, { content: f(sum("out")), styles: { fontStyle: "bold" } },
-          { content: f(sum("closing")), styles: { fontStyle: "bold" } }, ""]],
-      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
-      columnStyles: { 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" }, 5: { halign: "right" }, 6: { halign: "right", fontStyle: "bold" } },
-    });
-    y = doc.lastAutoTable.finalY + 22;
-  }
-
+  let y = doc.lastAutoTable.finalY + 22;
   if (y > 770) { doc.addPage(); y = 50; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(80);
-  doc.text("Closing rolls are carried forward as the opening balance of the next period. Pieces are counted per period.", 40, y);
-  doc.text(`Production entries: ${d.entries}   |   Closed by: ${S.profile.full_name || S.profile.email}   |   ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}`, 40, y + 16);
+  doc.text("Remaining rolls carry forward as next month's stock in hand.", 40, y);
+  doc.text(`Closed by: ${S.profile.full_name || S.profile.email}   |   ${new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}`, 40, y + 16);
   return doc.output("blob");
 }
 
