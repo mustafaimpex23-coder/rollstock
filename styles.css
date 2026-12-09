@@ -206,3 +206,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand-2); }
 .btn.big { padding: 16px; font-size: 18px; }
 details.more { margin: 4px 0 14px; }
 details.more summary { color: var(--brand-2); font-weight: 600; cursor: pointer; padding: 6px 0; }
+
+/* ---------- register (paper-book style) ---------- */
+.tbl.reg { font-size: 13px; }
+.tbl.reg td, .tbl.reg th { padding: 8px 5px; }
+.tbl.reg tr[data-edit-prod], .tbl.reg tr[data-si] { cursor: pointer; }
+.tbl.reg tr.reg-in td { background: #eefaf2; }
+.tbl.reg tr.reg-open td { background: #f2f8f9; }
+.tbl.reg tr.reg-total td { background: #e7f0f2; border-top: 2px solid var(--brand); }
