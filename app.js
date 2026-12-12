@@ -50,7 +50,7 @@ const T = {
     alertsBlocked: "Notifications are blocked. Allow them in Chrome site settings.", alertsNotSupported: "This browser can't show alerts.",
     install: "📲 Install", installHint: "Tip: open Chrome menu ⋮ → “Add to Home screen” to install this app.",
     guided: "Select", tapSize: "Tap the size that was cut", howManyRolls: "How many rolls used?", more: "More (date, party, note)", manual: "Manual", material: "Material", roll: "Roll", type: "Work type",
-    thappa: "Thappa", sealer: "Sealer", patti: "Patti", size: "Size", rollsUsed: "Rolls used", party: "Party", optional: "(optional)",
+    thappa: "Thappa", sealer: "Sealer", patti: "Patti", palla: "Palla", size: "Size", rollsUsed: "Rolls used", party: "Party", optional: "(optional)",
     note: "Note", date: "Date", piecesMade: "Pieces made", perRoll: "{n} pieces per roll", save: "Save entry", saved: "Saved ✔",
     noSizes: "No sizes for this choice — an owner can add them in Setup.", noRolls: "No rolls for this material.",
     choose: "— choose —", sizeText: "Size", piecesManual: "Pieces made", needRolls: "Enter rolls used.",
@@ -101,7 +101,7 @@ const T = {
     alertsBlocked: "نوٹیفکیشن بند ہیں۔ کروم سیٹنگ میں اجازت دیں۔", alertsNotSupported: "یہ براؤزر الرٹ نہیں دکھا سکتا۔",
     install: "📲 انسٹال", installHint: "کروم مینو ⋮ ← “Add to Home screen” سے ایپ انسٹال کریں۔",
     guided: "سلیکٹ", tapSize: "جو سائز کاٹا ہے اس پر ٹیپ کریں", howManyRolls: "کتنے رول لگے؟", more: "مزید (تاریخ، پارٹی، نوٹ)", manual: "مینول", material: "میٹیریل", roll: "رول", type: "کام کی قسم",
-    thappa: "ٹھپہ", sealer: "سیلر", patti: "پٹی", size: "سائز", rollsUsed: "کتنے رول لگے", party: "پارٹی", optional: "(اختیاری)",
+    thappa: "ٹھپہ", sealer: "سیلر", patti: "پٹی", palla: "پلہ", size: "سائز", rollsUsed: "کتنے رول لگے", party: "پارٹی", optional: "(اختیاری)",
     note: "نوٹ", date: "تاریخ", piecesMade: "کتنے پیس بنے", perRoll: "ایک رول سے {n} پیس", save: "انٹری محفوظ کریں", saved: "محفوظ ہو گئی ✔",
     noSizes: "اس کے لیے کوئی سائز نہیں — اونر سیٹ اپ میں ڈال سکتا ہے۔", noRolls: "اس میٹیریل کا کوئی رول نہیں۔",
     choose: "— منتخب کریں —", sizeText: "سائز", piecesManual: "کتنے پیس بنے", needRolls: "لگنے والے رول لکھیں۔",
@@ -577,7 +577,7 @@ function renderGuided(box) {
   const live = S.m.items.filter((i) => i.active);
   const specs = S.m.specs.filter((x) => x.active && x.material_id === g.mat && live.some((i) => i.roll_spec_id === x.id));
   if (g.mat && !specs.some((x) => x.id === g.spec)) { g.spec = specs.length === 1 ? specs[0].id : null; g.item = null; }
-  const types = ["sealer", "thappa", "patti"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
+  const types = ["sealer", "thappa", "patti", "palla"].filter((w) => live.some((i) => i.roll_spec_id === g.spec && i.work_type === w));
   if (g.spec && !types.includes(g.wt)) { g.wt = types.length === 1 ? types[0] : null; g.item = null; }
   const items = live.filter((i) => i.roll_spec_id === g.spec && i.work_type === g.wt)
     .sort((a, b) => a.size_label.localeCompare(b.size_label, undefined, { numeric: true }));
@@ -647,7 +647,7 @@ function renderManual(box) {
     </div>
     <div class="row">
       <label class="f"><span>${t("type")} ${t("optional")}</span><select id="m_wt">
-        <option value="">—</option>${["thappa", "sealer", "patti"].map((w) => `<option value="${w}" ${m.wt === w ? "selected" : ""}>${t(w)}</option>`).join("")}</select></label>
+        <option value="">—</option>${["thappa", "sealer", "patti", "palla"].map((w) => `<option value="${w}" ${m.wt === w ? "selected" : ""}>${t(w)}</option>`).join("")}</select></label>
       <label class="f"><span>${t("sizeText")}</span><input id="m_size" value="${esc(m.size || "")}" placeholder="10.50 x 12"></label>
     </div>
     <div class="row">
@@ -977,7 +977,7 @@ const bookOf = (specId) => {
 };
 function cutText(r, en) {
   const sp = specById(r.roll_spec_id), item = S.m.items.find((i) => i.id === r.cut_item_id);
-  const tr = (w) => (en ? { sealer: "Sealer", thappa: "Thappa", patti: "Patti" }[w] : t(w));
+  const tr = (w) => (en ? { sealer: "Sealer", thappa: "Thappa", patti: "Patti", palla: "Palla" }[w] : t(w));
   const what = item?.size_label || r.size_label || (r.work_type ? tr(r.work_type) : "");
   const party = partyName(r.party_id);
   return `${fmt(r.rolls_used)} Roll ${what}${party ? " " + party : ""}${r.note ? " (" + r.note + ")" : ""}`;
@@ -1101,7 +1101,7 @@ function bagForm(prefix, title) {
   return `<div class="card"><h2>${title}</h2>
     ${dateInput(prefix + "_date")}
     <div class="row">
-      <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option><option value="patti">${t("patti")}</option></select></label>
+      <label class="f"><span>${t("type")}</span><select id="${prefix}_wt"><option value="sealer">${t("sealer")}</option><option value="thappa">${t("thappa")}</option><option value="patti">${t("patti")}</option><option value="palla">${t("palla")}</option></select></label>
       <label class="f"><span>${t("qty")}</span><input id="${prefix}_qty" type="number" inputmode="numeric" min="1" step="any"></label>
     </div>
     <label class="f"><span>${t("party")} / ${t("note")} ${t("optional")}</span><input id="${prefix}_note"></label>
@@ -1364,7 +1364,7 @@ VIEWS.setup = async (el) => {
       <h3>${t("add")}</h3>
       ${specPickers("ni")}
       <div class="row">
-        <label class="f"><span>${t("type")}</span><select id="ni_wt"><option value="thappa">${t("thappa")}</option><option value="sealer">${t("sealer")}</option><option value="patti">${t("patti")}</option></select></label>
+        <label class="f"><span>${t("type")}</span><select id="ni_wt"><option value="thappa">${t("thappa")}</option><option value="sealer">${t("sealer")}</option><option value="patti">${t("patti")}</option><option value="palla">${t("palla")}</option></select></label>
         <label class="f"><span>${t("party")}</span><select id="ni_party">${optionList(S.m.parties.filter((p) => p.active), null, (p) => p.name)}</select></label>
       </div>
       <label class="f"><span>${t("size")}</span><input id="ni_size" placeholder="10.50 x 12" dir="ltr"></label>
