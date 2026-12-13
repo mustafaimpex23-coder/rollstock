@@ -75,7 +75,7 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
-    register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
     bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
@@ -126,7 +126,7 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
-    register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
     bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
@@ -330,12 +330,12 @@ async function logout() {
 
 /* ---------------- shell / navigation ---------------- */
 const NAV = {
-  owner: ["register", "entry", "stockin", "entries", "reports", "setup", "users"],
-  accountant: ["register", "entry", "stockin", "entries", "reports"],
+  owner: ["totals", "register", "entry", "stockin", "entries", "reports", "setup", "users"],
+  accountant: ["totals", "register", "entry", "stockin", "entries", "reports"],
   supervisor: ["entry"],
   gate: ["gate"],
 };
-const ICONS = { register: "📒", bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
+const ICONS = { totals: "📊", register: "📒", bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
 
 function renderShell() {
   const items = NAV[role()] || [];
@@ -968,6 +968,55 @@ async function processGatePhoto(file, prog) {
   return recs;
 }
 
+/* ---------------- TOTALS: simple month summary + consumption + PDF ---------------- */
+const GROUPS = ["frosty", "pvc", "palla", "patti"];
+const GROUP_EN = { frosty: "Frosty", pvc: "PVC", palla: "Palla", patti: "Patti" };
+const groupOf = (r) => (r.work_type === "palla" ? "palla" : r.work_type === "patti" ? "patti" : bookOf(r.roll_spec_id) === "frosty" ? "frosty" : bookOf(r.roll_spec_id) === "patti" ? "patti" : "pvc");
+const groupName = (g) => (g === "palla" ? t("palla") : g === "patti" ? t("bookPatti") : g === "frosty" ? t("bookFrosty") : t("bookPvc"));
+function monthTotals(pe) {
+  const tot = {}; GROUPS.forEach((g) => (tot[g] = { rolls: 0, pcs: 0 }));
+  const cons = {};
+  pe.forEach((r) => {
+    const g = groupOf(r);
+    tot[g].rolls += Number(r.rolls_used); tot[g].pcs += Number(r.pieces);
+    const item = S.m.items.find((i) => i.id === r.cut_item_id);
+    const label = item?.size_label || r.size_label || (r.work_type ? t(r.work_type) : "-");
+    const key = g + "|" + label;
+    cons[key] ||= { g, label, rolls: 0, pcs: 0, ppr: item?.pieces_per_roll };
+    cons[key].rolls += Number(r.rolls_used); cons[key].pcs += Number(r.pieces);
+  });
+  const consList = Object.values(cons).sort((a, b) => GROUPS.indexOf(a.g) - GROUPS.indexOf(b.g) || a.label.localeCompare(b.label, undefined, { numeric: true }));
+  return { tot, consList };
+}
+VIEWS.totals = async (el) => {
+  S.totMonth ||= thisMonth();
+  const [a, b] = monthRange(S.totMonth);
+  const data = await loadBooks(a, b);
+  const { tot, consList } = monthTotals(data.pe);
+  const grand = GROUPS.reduce((x, g) => x + tot[g].pcs, 0);
+  // quick buttons for the last months
+  const months = []; let m = thisMonth(); for (let i = 0; i < 4; i++) { months.unshift(m); m = prevMonth(m); }
+  el.innerHTML = `
+    <div class="card">
+      <div class="chips">${months.map((x) => `<button class="chip ${x === S.totMonth ? "on" : ""}" data-m="${x}">${monthName(x)}</button>`).join("")}</div>
+      <h2>📊 ${monthName(S.totMonth)} — ${t("piecesTotal")}</h2>
+      <div class="stats">${GROUPS.map((g) => `<div class="stat"><div class="v">${N(tot[g].pcs)}</div>
+        <div class="k"><b>${groupName(g)}</b> · ${N(tot[g].rolls)} ${t("rollsWord")}</div></div>`).join("")}</div>
+      <button class="btn block" id="tot_pdf" style="margin-top:14px">${t("downloadPdf")}</button>
+    </div>
+    <div class="card"><h2>🧾 ${t("consumption")}</h2>
+      ${consList.length ? `<div class="scroll"><table class="tbl"><thead><tr><th></th><th>${t("size")}</th><th class="n">${t("ppr")}</th><th class="n">${t("rolls")}</th><th class="n">${t("pieces")}</th></tr></thead><tbody>
+        ${consList.map((c) => `<tr><td>${groupName(c.g)}</td><td class="num">${esc(c.label)}</td><td class="n">${c.ppr ? N(c.ppr) : "—"}</td><td class="n">${N(c.rolls)}</td><td class="n"><b>${N(c.pcs)}</b></td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="muted">${t("noEntries")}</p>`}
+    </div>
+    <div class="card"><h2>🧻 ${t("rollsStock")}</h2>${booksSummaryHTML(data.books)}</div>`;
+  $$("[data-m]", el).forEach((x) => (x.onclick = () => { S.totMonth = x.dataset.m; refresh(); }));
+  $("#tot_pdf").onclick = () => {
+    const blob = makePdf("month", monthName(S.totMonth), a, b, data.books, { tot, consList });
+    openPdfBlob(blob, `RollStock-${S.totMonth}.pdf`);
+  };
+};
+
 /* ---------------- REGISTER (same pattern as the paper stock book) ---------------- */
 const bookOf = (specId) => {
   const sp = specById(specId);
@@ -1015,12 +1064,10 @@ async function loadBooks(a, b) {
   return { books, si: si.data, pe: pe.data };
 }
 function booksSummaryHTML(books) {
-  const grand = BOOKS.reduce((a, k) => a + books[k].pcs, 0);
   return `<div class="scroll"><table class="tbl"><thead><tr><th></th><th class="n">${t("openingStock")}</th><th class="n">${t("colIn")}</th>
       <th class="n">${t("used")}</th><th class="n">${t("colRem")}</th><th class="n">${t("colTotal")}</th></tr></thead><tbody>
     ${BOOKS.map((k) => `<tr><td><b>${t("book" + k[0].toUpperCase() + k.slice(1))}</b></td><td class="n">${N(books[k].opening)}</td>
       <td class="n">${N(books[k].inSum)}</td><td class="n">${N(books[k].cutSum)}</td><td class="n"><b>${N(books[k].closing)}</b></td><td class="n"><b>${N(books[k].pcs)}</b></td></tr>`).join("")}
-    <tr><td colspan="5"><b>${t("grandTotal")} — ${t("pieces")}</b></td><td class="n"><b>${N(grand)}</b></td></tr>
   </tbody></table></div>`;
 }
 VIEWS.register = async (el) => {
@@ -1277,7 +1324,7 @@ function openPdfBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function makePdf(kind, label, start, end, books) {
+function makePdf(kind, label, start, end, books, extra) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
@@ -1292,13 +1339,36 @@ function makePdf(kind, label, start, end, books) {
   doc.text(`${kind === "year" ? "Year-end closing" : "Month closing"}: ${label}    (${d2(start)} to ${d2(end)})`, 40, 56);
   doc.setTextColor(30);
 
-  // Summary
-  const grand = BOOKS.reduce((a, k) => a + books[k].pcs, 0);
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("Summary", 40, 100);
+  if (!extra) {
+    const pes = []; BOOKS.forEach((k) => books[k].rows.forEach((x) => { if (x.kind === "cut") pes.push(x.r); }));
+    extra = monthTotals(pes);
+  }
+  // 1. Pieces made
+  const gp = GROUPS.reduce((a, g) => a + extra.tot[g].pcs, 0);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("1. Pieces made", 40, 100);
   doc.autoTable({
-    startY: 108, head: [["", "Stock in hand", "In", "Used", "Remaining rolls (c/f)", "Total pcs"]],
-    body: [...BOOKS.map((k) => [BOOK_EN[k], f(books[k].opening), f(books[k].inSum), f(books[k].cutSum), f(books[k].closing), f(books[k].pcs)]),
-      [{ content: "GRAND TOTAL PIECES", colSpan: 5, styles: { fontStyle: "bold" } }, { content: f(grand), styles: { fontStyle: "bold" } }]],
+    startY: 108, head: [["", "Rolls used", "Pieces made"]],
+    body: GROUPS.map((g) => [GROUP_EN[g], f(extra.tot[g].rolls), f(extra.tot[g].pcs)]),
+    theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 11, cellPadding: 6 },
+    columnStyles: { 1: { halign: "right" }, 2: { halign: "right", fontStyle: "bold" } },
+  });
+  // 2. Consumption
+  let yc = doc.lastAutoTable.finalY + 26;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("2. Consumption (rolls used per size)", 40, yc);
+  doc.autoTable({
+    startY: yc + 8, head: [["", "Size", "Pcs per roll", "Rolls", "Pieces"]],
+    body: extra.consList.length ? extra.consList.map((c) => [GROUP_EN[c.g], c.label, c.ppr ? f(c.ppr) : "-", f(c.rolls), f(c.pcs)]) : [["-", "-", "-", "0", "0"]],
+    theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 10, cellPadding: 5 },
+    columnStyles: { 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right", fontStyle: "bold" } },
+  });
+  // 3. Rolls
+  let ys = doc.lastAutoTable.finalY + 26;
+  if (ys > 700) { doc.addPage(); ys = 50; }
+  const grand = BOOKS.reduce((a, k) => a + books[k].pcs, 0);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("3. Rolls", 40, ys);
+  doc.autoTable({
+    startY: ys + 8, head: [["", "Stock in hand", "In", "Used", "Remaining rolls (c/f)", "Total pcs"]],
+    body: BOOKS.map((k) => [BOOK_EN[k], f(books[k].opening), f(books[k].inSum), f(books[k].cutSum), f(books[k].closing), f(books[k].pcs)]),
     theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 10, cellPadding: 5 },
     columnStyles: { 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right", fontStyle: "bold" }, 5: { halign: "right", fontStyle: "bold" } },
   });
