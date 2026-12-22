@@ -75,7 +75,7 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
-    totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    searchDates: "Search entries by date", fromDate: "From", toDate: "To", todayBtn: "Today", yesterdayBtn: "Yesterday", thisMonthBtn: "This month", lastMonthBtn: "Last month", editName: "Edit name / narration", totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
     bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
@@ -126,7 +126,7 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
-    totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    searchDates: "تاریخ سے انٹری تلاش کریں", fromDate: "سے", toDate: "تک", todayBtn: "آج", yesterdayBtn: "کل", thisMonthBtn: "اس مہینے", lastMonthBtn: "پچھلا مہینہ", editName: "نام / تفصیل ایڈٹ کریں", totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
     bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
@@ -1198,8 +1198,8 @@ VIEWS.bags = async (el) => {
 
 /* ---------------- RECORDS (all entries by month) ---------------- */
 VIEWS.entries = async (el) => {
-  S.recMonth ||= thisMonth();
-  const [a, b] = monthRange(S.recMonth);
+  if (!S.recFrom) { const [m1, m2] = monthRange(thisMonth()); S.recFrom = m1; S.recTo = today(); }
+  const a = S.recFrom, b = S.recTo || S.recFrom;
   const q = S.recTab === "prod"
     ? sb.from("production_entries").select("*").gte("entry_date", a).lte("entry_date", b).order("entry_date", { ascending: false }).order("created_at", { ascending: false })
     : sb.from("stock_in").select("*").gte("entry_date", a).lte("entry_date", b).order("entry_date", { ascending: false }).order("created_at", { ascending: false });
@@ -1208,13 +1208,33 @@ VIEWS.entries = async (el) => {
   const sumR = data.reduce((s, r) => s + Number((S.recTab === "prod" ? r.rolls_used : r.rolls) || 0), 0);
   const sumP = S.recTab === "prod" ? data.reduce((s, r) => s + Number(r.pieces || 0), 0) : 0;
   el.innerHTML = `<div class="card">
-      <div class="row"><label class="f"><span>${t("month")}</span><input type="month" id="r_month" value="${S.recMonth}" max="${thisMonth()}"></label></div>
+      <h2>🔎 ${t("searchDates")}</h2>
+      <div class="row">
+        <label class="f"><span>${t("fromDate")}</span><input type="date" id="r_from" value="${a}" max="${today()}"></label>
+        <label class="f"><span>${t("toDate")}</span><input type="date" id="r_to" value="${b}" max="${today()}"></label>
+      </div>
+      <div class="chips">
+        <button class="chip" data-rq="today">${t("todayBtn")}</button>
+        <button class="chip" data-rq="yesterday">${t("yesterdayBtn")}</button>
+        <button class="chip" data-rq="month">${t("thisMonthBtn")}</button>
+        <button class="chip" data-rq="last">${t("lastMonthBtn")}</button>
+      </div>
       <div class="tabs"><button data-t="prod" class="${S.recTab === "prod" ? "on" : ""}">${t("production")}</button>
         <button data-t="si" class="${S.recTab === "si" ? "on" : ""}">${t("stockin")}</button></div>
       <p class="muted">${t("entriesCount")}: ${N(data.length)} · ${t("rolls")}: ${N(sumR)} ${S.recTab === "prod" ? `· ${t("pieces")}: ${N(sumP)}` : ""}</p>
       <div id="rlist">${data.map((r) => (S.recTab === "prod" ? prodLine(r) : siLine(r))).join("") || `<p class="muted">${t("noEntries")}</p>`}</div>
     </div>`;
-  $("#r_month").onchange = (e) => { if (e.target.value) { S.recMonth = e.target.value; refresh(); } };
+  const setRange = (f, to) => { S.recFrom = f; S.recTo = to < f ? f : to; refresh(); };
+  $("#r_from").onchange = (e) => { if (e.target.value) setRange(e.target.value, $("#r_to").value || e.target.value); };
+  $("#r_to").onchange = (e) => { if (e.target.value) setRange($("#r_from").value || e.target.value, e.target.value); };
+  $$("[data-rq]", el).forEach((x) => (x.onclick = () => {
+    const td = today();
+    const yd = new Date(Date.now() - 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+    if (x.dataset.rq === "today") setRange(td, td);
+    if (x.dataset.rq === "yesterday") setRange(yd, yd);
+    if (x.dataset.rq === "month") setRange(monthRange(thisMonth())[0], td);
+    if (x.dataset.rq === "last") { const [m1, m2] = monthRange(prevMonth(thisMonth())); setRange(m1, m2); }
+  }));
   $$(".tabs button", el).forEach((x) => (x.onclick = () => { S.recTab = x.dataset.t; refresh(); }));
   bindProdEdit(el, data);
   $$("[data-si]", el).forEach((x) => (x.onclick = () => editStockIn(data.find((r) => r.id == x.dataset.si))));
@@ -1429,7 +1449,7 @@ VIEWS.setup = async (el) => {
       ${items.map((i) => `<tr><td>${specHTML(i.roll_spec_id)}</td><td>${t(i.work_type)}</td><td>${esc(partyName(i.party_id) || "—")}</td>
         <td><span class="num">${esc(i.size_label)}</span>${i.note ? `<div class="muted">${esc(i.note)}</div>` : ""}${i.active ? "" : ` <span class="badge">${t("hiddenTag")}</span>`}</td>
         <td style="width:100px"><input type="number" min="1" step="any" value="${i.pieces_per_roll}" data-ppr="${i.id}" style="padding:6px 8px"></td>
-        <td class="right"><button class="btn sm ${i.for_bag ? "ok" : "light"}" data-bagpart="${i.id}:${i.for_bag ? 0 : 1}" title="${t("bagPart")}">🛍️ ${i.for_bag ? "✓" : "✗"}</button> ${tog("cut_items", i)}</td></tr>`).join("")}
+        <td class="right"><button class="btn sm light" data-editname="${i.id}">✏️</button> ${tog("cut_items", i)}</td></tr>`).join("")}
       </tbody></table></div>
       <h3>${t("add")}</h3>
       ${specPickers("ni")}
@@ -1461,6 +1481,24 @@ VIEWS.setup = async (el) => {
   $$("[data-tog]", el).forEach((b) => (b.onclick = async () => {
     const [tbl, id, v] = b.dataset.tog.split(":");
     done(await sb.from(tbl).update({ active: v === "1" }).eq("id", Number(id)));
+  }));
+  $$("[data-editname]", el).forEach((b) => (b.onclick = () => {
+    const it = S.m.items.find((x) => x.id == b.dataset.editname);
+    const sh = openModal(`<h2>✏️ ${t("editName")}</h2>
+      <label class="f"><span>${t("size")} / ${t("name")}</span><input id="en_name" value="${esc(it.size_label)}"></label>
+      <label class="f"><span>${t("note")} ${t("optional")}</span><input id="en_note" value="${esc(it.note || "")}"></label>
+      <label class="f"><span>${t("party")} ${t("optional")}</span><select id="en_party">${optionList(S.m.parties.filter((p) => p.active), it.party_id, (p) => p.name)}</select></label>
+      <label class="f"><span>${t("ppr")}</span><input id="en_ppr" type="number" min="1" step="any" value="${it.pieces_per_roll}"></label>
+      <div class="row"><button class="btn" id="en_save">${t("save")}</button><button class="btn light" id="en_cancel">${t("cancel")}</button></div>`);
+    $("#en_cancel", sh).onclick = closeModal;
+    $("#en_save", sh).onclick = async () => {
+      const name = $("#en_name", sh).value.trim(), ppr = numOrNull($("#en_ppr", sh).value);
+      if (!name || !(ppr > 0)) return toast(t("required"), "bad");
+      const r = await sb.from("cut_items").update({ size_label: name, note: $("#en_note", sh).value.trim() || null,
+        party_id: numOrNull($("#en_party", sh).value), pieces_per_roll: ppr }).eq("id", it.id);
+      if (r.error) return fail(r.error);
+      closeModal(); done(r);
+    };
   }));
   $$("[data-bagpart]", el).forEach((b) => (b.onclick = async () => {
     const [id, v] = b.dataset.bagpart.split(":");
