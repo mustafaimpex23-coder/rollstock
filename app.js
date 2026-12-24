@@ -75,7 +75,7 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
-    searchDates: "Search entries by date", fromDate: "From", toDate: "To", todayBtn: "Today", yesterdayBtn: "Yesterday", thisMonthBtn: "This month", lastMonthBtn: "Last month", editName: "Edit name / narration", totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    narration: "Date-wise narration", dayTotal: "Day total", monthWise: "Month-wise totals", searchDates: "Search entries by date", fromDate: "From", toDate: "To", todayBtn: "Today", yesterdayBtn: "Yesterday", thisMonthBtn: "This month", lastMonthBtn: "Last month", editName: "Edit name / narration", totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
     bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
@@ -126,7 +126,7 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
-    searchDates: "تاریخ سے انٹری تلاش کریں", fromDate: "سے", toDate: "تک", todayBtn: "آج", yesterdayBtn: "کل", thisMonthBtn: "اس مہینے", lastMonthBtn: "پچھلا مہینہ", editName: "نام / تفصیل ایڈٹ کریں", totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    narration: "تاریخ وار تفصیل", dayTotal: "دن کا ٹوٹل", monthWise: "مہینہ وار ٹوٹل", searchDates: "تاریخ سے انٹری تلاش کریں", fromDate: "سے", toDate: "تک", todayBtn: "آج", yesterdayBtn: "کل", thisMonthBtn: "اس مہینے", lastMonthBtn: "پچھلا مہینہ", editName: "نام / تفصیل ایڈٹ کریں", totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
     bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
@@ -988,32 +988,83 @@ function monthTotals(pe) {
   const consList = Object.values(cons).sort((a, b) => GROUPS.indexOf(a.g) - GROUPS.indexOf(b.g) || a.label.localeCompare(b.label, undefined, { numeric: true }));
   return { tot, consList };
 }
+// date-wise narration: every cutting / roll-in line, in date order
+function buildNarration(data) {
+  const items = [
+    ...data.si.filter((r) => r.roll_spec_id).map((r) => ({ kind: "in", date: r.entry_date, ts: r.created_at, r })),
+    ...data.pe.map((r) => ({ kind: "cut", date: r.entry_date, ts: r.created_at, r })),
+  ].sort((x, y) => x.date.localeCompare(y.date) || String(x.ts).localeCompare(String(y.ts)));
+  return items.map((x) => x.kind === "in"
+    ? { ...x, g: bookOf(x.r.roll_spec_id), rolls: Number(x.r.rolls), pcs: 0,
+        en: `+${fmt(x.r.rolls)} rolls in - ${specDisp(specById(x.r.roll_spec_id))}${x.r.party_name ? " (" + x.r.party_name + ")" : ""}${x.r.note ? " - " + x.r.note : ""}` }
+    : { ...x, g: groupOf(x.r), rolls: Number(x.r.rolls_used), pcs: Number(x.r.pieces), en: cutText(x.r, true) });
+}
+const dayLabel = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+function narrationHTML(narr, byMonth) {
+  if (!narr.length) return `<p class="muted">${t("noEntries")}</p>`;
+  let html = "", curM = "", curD = "", day = null;
+  const flushDay = () => {
+    if (!day) return;
+    const parts = GROUPS.filter((g) => day[g]).map((g) => `${groupName(g)} ${fmt(day[g])}`);
+    if (parts.length) html += `<div class="muted" style="text-align:end;margin:2px 0 6px">${t("dayTotal")}: ${parts.join(" · ")} ${t("pcs")}</div>`;
+  };
+  narr.forEach((x) => {
+    const m = x.date.slice(0, 7);
+    if (byMonth && m !== curM) { flushDay(); day = null; curD = ""; curM = m; html += `<h3 style="color:var(--brand);font-size:15px;margin-top:18px">📅 ${monthName(m)}</h3>`; }
+    if (x.date !== curD) { flushDay(); curD = x.date; day = {}; html += `<div class="narr-date">${dayLabel(x.date)}</div>`; }
+    if (x.kind === "cut") day[x.g] = (day[x.g] || 0) + x.pcs;
+    html += `<div class="narr-line ${x.kind === "in" ? "narr-in" : ""}"><span class="badge">${x.kind === "in" ? t("colIn") : groupName(x.g)}</span>
+      <span class="grow">${esc(x.kind === "in" ? x.en : cutText(x.r))}</span><b class="num">${x.kind === "in" ? "" : fmt(x.pcs)}</b></div>`;
+  });
+  flushDay();
+  return html;
+}
+function monthlyRows(narr) {
+  const map = {};
+  narr.filter((x) => x.kind === "cut").forEach((x) => {
+    const m = x.date.slice(0, 7);
+    map[m] ||= Object.fromEntries(GROUPS.map((g) => [g, { rolls: 0, pcs: 0 }]));
+    map[m][x.g].rolls += x.rolls; map[m][x.g].pcs += x.pcs;
+  });
+  return Object.keys(map).sort().map((m) => ({ m, ...map[m] }));
+}
 VIEWS.totals = async (el) => {
   S.totMonth ||= thisMonth();
-  const [a, b] = monthRange(S.totMonth);
+  S.totMode ||= "month";
+  const year = (S.totYear ||= thisMonth().slice(0, 4));
+  const isYear = S.totMode === "year";
+  const [a, b] = isYear ? [`${year}-01-01`, `${year}-12-31`] : monthRange(S.totMonth);
   const data = await loadBooks(a, b);
   const { tot, consList } = monthTotals(data.pe);
-  const grand = GROUPS.reduce((x, g) => x + tot[g].pcs, 0);
-  // quick buttons for the last months
+  const narr = buildNarration(data);
+  const monthly = isYear ? monthlyRows(narr) : [];
   const months = []; let m = thisMonth(); for (let i = 0; i < 4; i++) { months.unshift(m); m = prevMonth(m); }
+  const title = isYear ? `${t("yearReport")} ${year}` : monthName(S.totMonth);
   el.innerHTML = `
     <div class="card">
-      <div class="chips">${months.map((x) => `<button class="chip ${x === S.totMonth ? "on" : ""}" data-m="${x}">${monthName(x)}</button>`).join("")}</div>
-      <h2>📊 ${monthName(S.totMonth)} — ${t("piecesTotal")}</h2>
+      <div class="chips">${months.map((x) => `<button class="chip ${!isYear && x === S.totMonth ? "on" : ""}" data-m="${x}">${monthName(x)}</button>`).join("")}
+        <button class="chip ${isYear ? "on" : ""}" data-year="1">📅 ${t("yearReport")} ${year}</button></div>
+      <h2>📊 ${title} — ${t("piecesTotal")}</h2>
       <div class="stats">${GROUPS.map((g) => `<div class="stat"><div class="v">${N(tot[g].pcs)}</div>
         <div class="k"><b>${groupName(g)}</b> · ${N(tot[g].rolls)} ${t("rollsWord")}</div></div>`).join("")}</div>
       <button class="btn block" id="tot_pdf" style="margin-top:14px">${t("downloadPdf")}</button>
     </div>
+    ${isYear ? `<div class="card"><h2>🗓️ ${t("monthWise")}</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>${t("month")}</th>${GROUPS.map((g) => `<th class="n">${groupName(g)}</th>`).join("")}</tr></thead><tbody>
+      ${monthly.map((r) => `<tr><td>${monthName(r.m)}</td>${GROUPS.map((g) => `<td class="n">${N(r[g].pcs)}<div class="muted">${N(r[g].rolls)} ${t("rollsWord")}</div></td>`).join("")}</tr>`).join("") || `<tr><td colspan="5" class="muted">${t("noEntries")}</td></tr>`}
+      </tbody></table></div></div>` : ""}
+    <div class="card"><h2>📝 ${t("narration")}</h2>${narrationHTML(narr, isYear)}</div>
     <div class="card"><h2>🧾 ${t("consumption")}</h2>
       ${consList.length ? `<div class="scroll"><table class="tbl"><thead><tr><th></th><th>${t("size")}</th><th class="n">${t("ppr")}</th><th class="n">${t("rolls")}</th><th class="n">${t("pieces")}</th></tr></thead><tbody>
         ${consList.map((c) => `<tr><td>${groupName(c.g)}</td><td class="num">${esc(c.label)}</td><td class="n">${c.ppr ? N(c.ppr) : "—"}</td><td class="n">${N(c.rolls)}</td><td class="n"><b>${N(c.pcs)}</b></td></tr>`).join("")}
       </tbody></table></div>` : `<p class="muted">${t("noEntries")}</p>`}
     </div>
     <div class="card"><h2>🧻 ${t("rollsStock")}</h2>${booksSummaryHTML(data.books)}</div>`;
-  $$("[data-m]", el).forEach((x) => (x.onclick = () => { S.totMonth = x.dataset.m; refresh(); }));
+  $$("[data-m]", el).forEach((x) => (x.onclick = () => { S.totMode = "month"; S.totMonth = x.dataset.m; refresh(); }));
+  $("[data-year]", el).onclick = () => { S.totMode = "year"; refresh(); };
   $("#tot_pdf").onclick = () => {
-    const blob = makePdf("month", monthName(S.totMonth), a, b, data.books, { tot, consList });
-    openPdfBlob(blob, `RollStock-${S.totMonth}.pdf`);
+    const blob = makePdf(isYear ? "year" : "month", isYear ? year : monthName(S.totMonth), a, b, data.books, { tot, consList, narr, monthly });
+    openPdfBlob(blob, `RollStock-${isYear ? year : S.totMonth}.pdf`);
   };
 };
 
@@ -1393,8 +1444,40 @@ function makePdf(kind, label, start, end, books, extra) {
     columnStyles: { 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right", fontStyle: "bold" }, 5: { halign: "right", fontStyle: "bold" } },
   });
 
-  // One register per book — same as the paper book
-  BOOKS.forEach((k) => {
+  // Month-wise totals (year report)
+  if (extra.monthly && extra.monthly.length) {
+    let ym = doc.lastAutoTable.finalY + 26;
+    if (ym > 700) { doc.addPage(); ym = 50; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text("4. Month-wise totals", 40, ym);
+    doc.autoTable({
+      startY: ym + 8, head: [["Month", ...GROUPS.map((g) => GROUP_EN[g] + " pcs (rolls)")]],
+      body: extra.monthly.map((r) => [monthName(r.m), ...GROUPS.map((g) => `${f(r[g].pcs)} (${f(r[g].rolls)})`)]),
+      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 10, cellPadding: 5 },
+      columnStyles: { 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" } },
+    });
+  }
+  // Date-wise narration
+  if (extra.narr && extra.narr.length) {
+    let yn = doc.lastAutoTable.finalY + 26;
+    if (yn > 700) { doc.addPage(); yn = 50; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13);
+    doc.text(`${extra.monthly && extra.monthly.length ? "5" : "4"}. Date-wise narration`, 40, yn);
+    const body = []; let curM = "", curD = "";
+    extra.narr.forEach((x) => {
+      const mo = x.date.slice(0, 7);
+      if (kind === "year" && mo !== curM) { curM = mo; curD = ""; body.push([{ content: monthName(mo), colSpan: 5, styles: { fontStyle: "bold", fillColor: [231, 240, 242], textColor: brand } }]); }
+      body.push([x.date !== curD ? d2(x.date) : "", x.kind === "in" ? "In" : GROUP_EN[x.g], x.en, x.kind === "in" ? "+" + f(x.rolls) : f(x.rolls), x.kind === "in" ? "-" : f(x.pcs)]);
+      curD = x.date;
+    });
+    doc.autoTable({
+      startY: yn + 8, head: [["Date", "", "Entry", "Rolls", "Pieces"]], body,
+      theme: "grid", headStyles: { fillColor: brand }, styles: { fontSize: 9, cellPadding: 4 },
+      columnStyles: { 0: { cellWidth: 58 }, 1: { cellWidth: 46 }, 3: { halign: "right", cellWidth: 46 }, 4: { halign: "right", cellWidth: 60, fontStyle: "bold" } },
+    });
+  }
+
+  // One register per book — same as the paper book (month report only; the year uses the narration above)
+  if (kind !== "year") BOOKS.forEach((k) => {
     const bk = books[k];
     if (!bk.rows.length && !bk.opening) return;
     let y = doc.lastAutoTable.finalY + 28;
