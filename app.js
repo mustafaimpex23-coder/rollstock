@@ -75,7 +75,7 @@ const T = {
     addUser: "Add user", role: "Role", disable: "Disable", enable: "Enable", resetPw: "Reset password", newPw: "New password (min 6)",
     lastLogin: "Last login", disabledTag: "Disabled", created: "User created ✔", never: "never",
     cancel: "Cancel", close: "Close", error: "Something went wrong.", required: "Please fill all required fields.",
-    narration: "Date-wise narration", dayTotal: "Day total", monthWise: "Month-wise totals", searchDates: "Search entries by date", fromDate: "From", toDate: "To", todayBtn: "Today", yesterdayBtn: "Yesterday", thisMonthBtn: "This month", lastMonthBtn: "Last month", editName: "Edit name / narration", totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
+    parties: "Party", partySearch: "Search party name (or SAFWA, A.A …)", allTime: "All time", partyHint: "Matches the party on the entry, and also the size name or note (e.g. SAFWA).", narration: "Date-wise narration", dayTotal: "Day total", monthWise: "Month-wise totals", searchDates: "Search entries by date", fromDate: "From", toDate: "To", todayBtn: "Today", yesterdayBtn: "Yesterday", thisMonthBtn: "This month", lastMonthBtn: "Last month", editName: "Edit name / narration", totals: "Totals", consumption: "Consumption (rolls used per size)", piecesTotal: "Pieces made", rollsStock: "Rolls", downloadPdf: "📄 Download PDF", palla_t: "Palla", register: "Register", openingStock: "Stock in hand", colIn: "In", colCut: "Daily cutting", colDaily: "Daily pcs", colTotal: "Total pcs", colRem: "Remaining rolls", bookFrosty: "Frosty", bookPvc: "PVC", bookPatti: "Patti", monthEnd: "Month end", tapEdit: "Tap an entry to edit or delete it.", bags: "Bags", bagsInHand: "Finished bags in hand", bagsMade: "Made", bagsOut: "Bags out", bagOpening: "Opening stock",
     addOpening: "Add opening stock", addOut: "Bags out (sale / dispatch)", qty: "Quantity (bags)", grandTotal: "Grand total",
     extraPcs: "Extra pieces waiting", extraHelp: "Extra pieces pair up automatically when the other side is cut.",
     bagHelp: "1 bag = 1 Frosty piece + 1 PVC piece. Bags made = whichever is fewer.", needFrosty: "waiting for Frosty", needPvc: "waiting for PVC", inHand: "In hand",
@@ -126,7 +126,7 @@ const T = {
     addUser: "یوزر شامل کریں", role: "رول/عہدہ", disable: "بند کریں", enable: "چالو کریں", resetPw: "پاس ورڈ بدلیں", newPw: "نیا پاس ورڈ (کم از کم 6)",
     lastLogin: "آخری لاگ ان", disabledTag: "بند", created: "یوزر بن گیا ✔", never: "کبھی نہیں",
     cancel: "منسوخ", close: "بند کریں", error: "کچھ غلط ہو گیا۔", required: "تمام ضروری خانے بھریں۔",
-    narration: "تاریخ وار تفصیل", dayTotal: "دن کا ٹوٹل", monthWise: "مہینہ وار ٹوٹل", searchDates: "تاریخ سے انٹری تلاش کریں", fromDate: "سے", toDate: "تک", todayBtn: "آج", yesterdayBtn: "کل", thisMonthBtn: "اس مہینے", lastMonthBtn: "پچھلا مہینہ", editName: "نام / تفصیل ایڈٹ کریں", totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
+    parties: "پارٹی", partySearch: "پارٹی کا نام تلاش کریں (یا SAFWA، A.A …)", allTime: "شروع سے اب تک", partyHint: "انٹری کی پارٹی، سائز کے نام یا نوٹ میں تلاش کرتا ہے (مثلاً SAFWA)۔", narration: "تاریخ وار تفصیل", dayTotal: "دن کا ٹوٹل", monthWise: "مہینہ وار ٹوٹل", searchDates: "تاریخ سے انٹری تلاش کریں", fromDate: "سے", toDate: "تک", todayBtn: "آج", yesterdayBtn: "کل", thisMonthBtn: "اس مہینے", lastMonthBtn: "پچھلا مہینہ", editName: "نام / تفصیل ایڈٹ کریں", totals: "ٹوٹل", consumption: "کنزمپشن (ہر سائز کے لگے رول)", piecesTotal: "بنے ہوئے پیس", rollsStock: "رول", downloadPdf: "📄 PDF ڈاؤن لوڈ", palla_t: "پلہ", register: "رجسٹر", openingStock: "اسٹاک ان ہینڈ", colIn: "آمد", colCut: "روزانہ کٹنگ", colDaily: "روزانہ پیس", colTotal: "کل پیس", colRem: "باقی رول", bookFrosty: "فراسٹی", bookPvc: "پی وی سی", bookPatti: "پٹی", monthEnd: "مہینے کا اختتام", tapEdit: "ایڈٹ یا ڈیلیٹ کرنے کے لیے انٹری پر ٹیپ کریں۔", bags: "بیگ", bagsInHand: "تیار بیگ اسٹاک میں", bagsMade: "بنے", bagsOut: "بیگ آؤٹ", bagOpening: "اوپننگ اسٹاک",
     addOpening: "اوپننگ اسٹاک ڈالیں", addOut: "بیگ آؤٹ (سیل / ڈسپیچ)", qty: "تعداد (بیگ)", grandTotal: "گرینڈ ٹوٹل",
     extraPcs: "اضافی پیس انتظار میں", extraHelp: "دوسری طرف کٹنگ ہوتے ہی اضافی پیس خود بیگ بن جائیں گے۔",
     bagHelp: "1 بیگ = 1 فراسٹی پیس + 1 پی وی سی پیس۔ جو کم ہو اتنے بیگ۔", needFrosty: "فراسٹی کا انتظار", needPvc: "پی وی سی کا انتظار", inHand: "موجود",
@@ -330,12 +330,12 @@ async function logout() {
 
 /* ---------------- shell / navigation ---------------- */
 const NAV = {
-  owner: ["totals", "register", "entry", "stockin", "entries", "reports", "setup", "users"],
-  accountant: ["totals", "register", "entry", "stockin", "entries", "reports"],
+  owner: ["totals", "register", "parties", "entry", "stockin", "entries", "reports", "setup", "users"],
+  accountant: ["totals", "register", "parties", "entry", "stockin", "entries", "reports"],
   supervisor: ["entry"],
   gate: ["gate"],
 };
-const ICONS = { totals: "📊", register: "📒", bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
+const ICONS = { parties: "🤝", totals: "📊", register: "📒", bags: "🛍️", home: "🏠", entry: "✍️", stockin: "📥", entries: "📋", reports: "📄", setup: "⚙️", users: "👥", gate: "📷" };
 
 function renderShell() {
   const items = NAV[role()] || [];
@@ -1066,6 +1066,60 @@ VIEWS.totals = async (el) => {
     const blob = makePdf(isYear ? "year" : "month", isYear ? year : monthName(S.totMonth), a, b, data.books, { tot, consList, narr, monthly });
     openPdfBlob(blob, `RollStock-${isYear ? year : S.totMonth}.pdf`);
   };
+};
+
+/* ---------------- PARTY: search a party → its totals + all entries ---------------- */
+VIEWS.parties = async (el) => {
+  S.pq ??= "";
+  S.pRange ||= "all";
+  const ranges = { all: ["2000-01-01", today()], month: [monthRange(thisMonth())[0], today()], last: monthRange(prevMonth(thisMonth())) };
+  const [a, b] = ranges[S.pRange];
+  const { data: pe, error } = await sb.from("production_entries").select("*").gte("entry_date", a).lte("entry_date", b)
+    .order("entry_date").order("created_at");
+  if (error) throw error;
+  const q = S.pq.trim().toLowerCase();
+  const norm = (x) => (x || "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, "");
+  const nq = norm(q);
+  const itemOf = (r) => S.m.items.find((i) => i.id === r.cut_item_id);
+  const pname = (r) => partyName(r.party_id || itemOf(r)?.party_id);
+  const rows = q ? pe.filter((r) => [pname(r), itemOf(r)?.size_label, r.size_label, r.note].some((x) => (x || "").toLowerCase().includes(q) || (nq && norm(x).includes(nq)))) : [];
+  const { tot, consList } = monthTotals(rows);
+  const chipsP = S.m.parties.filter((p) => p.active);
+  const d2 = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}`;
+  el.innerHTML = `
+    <div class="card"><h2>🤝 ${t("parties")}</h2>
+      <div class="row" style="flex-wrap:nowrap"><input id="p_q" placeholder="${t("partySearch")}" value="${esc(S.pq)}" autocomplete="off" enterkeyhint="search">
+        <button class="btn" id="p_go" style="flex:0 0 auto">🔎</button></div><div style="height:10px"></div>
+      <div class="chips">${chipsP.map((p) => `<button class="chip ${q && p.name.toLowerCase() === q ? "on" : ""}" data-pq="${esc(p.name)}">${esc(p.name)}</button>`).join("")}
+        <button class="chip ${q === "safwa" ? "on" : ""}" data-pq="SAFWA">SAFWA</button></div>
+      <div class="tabs">${[["all", t("allTime")], ["month", t("thisMonthBtn")], ["last", t("lastMonthBtn")]].map(([k, l]) =>
+        `<button data-pr="${k}" class="${S.pRange === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <p class="muted">${t("partyHint")}</p>
+    </div>
+    ${q ? `
+    <div class="card"><h2>📊 ${esc(S.pq)} — ${t("piecesTotal")}</h2>
+      <div class="stats">${GROUPS.map((g) => `<div class="stat"><div class="v">${N(tot[g].pcs)}</div>
+        <div class="k"><b>${groupName(g)}</b> · ${N(tot[g].rolls)} ${t("rollsWord")}</div></div>`).join("")}</div>
+      <p class="muted">${t("entriesCount")}: ${N(rows.length)}</p>
+    </div>
+    <div class="card"><h2>🧾 ${t("consumption")}</h2>
+      ${consList.length ? `<div class="scroll"><table class="tbl"><thead><tr><th></th><th>${t("size")}</th><th class="n">${t("rolls")}</th><th class="n">${t("pieces")}</th></tr></thead><tbody>
+        ${consList.map((c) => `<tr><td>${groupName(c.g)}</td><td class="num">${esc(c.label)}</td><td class="n">${N(c.rolls)}</td><td class="n"><b>${N(c.pcs)}</b></td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="muted">${t("noEntries")}</p>`}
+    </div>
+    <div class="card"><h2>📝 ${t("narration")}</h2>
+      ${rows.length ? `<div class="scroll"><table class="tbl reg"><thead><tr><th>${t("date")}</th><th></th><th>${t("colCut")}</th><th class="n">${t("pieces")}</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr data-edit-prod="${r.id}"><td class="num">${d2(r.entry_date)}</td><td><span class="badge">${groupName(groupOf(r))}</span></td>
+          <td>${esc(cutText(r))}</td><td class="n"><b>${N(r.pieces)}</b></td></tr>`).join("")}
+      </tbody></table></div>${isOwner() ? `<p class="muted">${t("tapEdit")}</p>` : ""}` : `<p class="muted">${t("noEntries")}</p>`}
+    </div>` : ""}`;
+  const inp = $("#p_q");
+  const go = () => { S.pq = inp.value; refresh(); };
+  $("#p_go").onclick = go;
+  inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+  $$("[data-pq]", el).forEach((x) => (x.onclick = () => { S.pq = x.dataset.pq; refresh(); }));
+  $$("[data-pr]", el).forEach((x) => (x.onclick = () => { S.pRange = x.dataset.pr; refresh(); }));
+  if (isOwner()) $$("tr[data-edit-prod]", el).forEach((tr) => (tr.onclick = () => editProd(pe.find((r) => r.id == tr.dataset.editProd))));
 };
 
 /* ---------------- REGISTER (same pattern as the paper stock book) ---------------- */
